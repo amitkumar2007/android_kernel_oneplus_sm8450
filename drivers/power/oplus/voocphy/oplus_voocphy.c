@@ -6498,7 +6498,7 @@ int oplus_voocphy_get_last_fast_chg_type(void)
 	} else {
 		if(g_voocphy_chip->fast_chg_type == FASTCHG_CHARGER_TYPE_UNKOWN
 				&& oplus_quirks_keep_connect_status() == 1) {
-			voocphy_info("keep last_fast_chg_type:%d\n", g_voocphy_chip->last_fast_chg_type);
+			// voocphy_info("keep last_fast_chg_type:%d\n", g_voocphy_chip->last_fast_chg_type);
 			return g_voocphy_chip->last_fast_chg_type;
 		}
 		return g_voocphy_chip->fast_chg_type;

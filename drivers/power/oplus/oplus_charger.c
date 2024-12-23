@@ -9497,7 +9497,7 @@ static void oplus_chg_update_ui_soc(struct oplus_chg_chip *chip)
 		     (chip->chg_ctrl_by_vooc && oplus_vooc_get_fast_chg_type() == CHARGER_SUBTYPE_FASTCHG_VOOC)) &&
 		    (oplus_pps_get_pps_mos_started() == false) && (oplus_ufcs_get_ufcs_mos_started() == false)) {
 			if (++cnt >= 12) {
-				chg_err("force batt full when ui_soc=100\n");
+				// chg_err("force batt full when ui_soc=100\n");
 				chip->batt_full = true;
 				cnt = 0;
 				chip->in_rechging = false;
@@ -11973,8 +11973,8 @@ static void oplus_fg_soft_reset_work(struct work_struct *work)
 		chip->fg_check_ibat_cnt = 0;
 	}
 
-	chg_err("reset_done [%s] ibat_cnt[%d] fail_cnt[%d] \n", chip->fg_soft_reset_done == true ? "true" : "false",
-		chip->fg_check_ibat_cnt, chip->fg_soft_reset_fail_cnt);
+	// chg_err("reset_done [%s] ibat_cnt[%d] fail_cnt[%d] \n", chip->fg_soft_reset_done == true ? "true" : "false",
+	//	chip->fg_check_ibat_cnt, chip->fg_soft_reset_fail_cnt);
 }
 
 static void oplus_chg_update_work(struct work_struct *work)
@@ -12420,7 +12420,7 @@ int oplus_chg_show_vooc_logo_ornot(void)
 			return 0;
 		}
 	} else if (oplus_is_vooc_project() == DUAL_BATT_150W || oplus_is_vooc_project() == DUAL_BATT_240W) {
-		chg_err("keep_connect_check:%d!", oplus_quirks_keep_connect_status());
+		// chg_err("keep_connect_check:%d!", oplus_quirks_keep_connect_status());
 		return oplus_quirks_keep_connect_status();
 	} else {
 		return 0;

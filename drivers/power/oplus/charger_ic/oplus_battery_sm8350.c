@@ -7364,8 +7364,8 @@ static int smbchg_charging_disable(void)
 	rc = write_property_id(bcdev, pst, BATT_CHG_EN, 0);
 	if (rc)
 		chg_err("set disable charging fail, rc=%d\n", rc);
-	else
-		chg_err("set disable charging sucess.\n");
+	// else
+	// 	chg_err("set disable charging sucess.\n");
 
 	return rc;
 }
@@ -9106,7 +9106,7 @@ static bool fg_zy0603_check_rc_sfr(void)
 		chg_err("read sfr fail, rc=%d\n", rc);
 		return false;
 	}
-	chg_err("read sfr success, sfr err=%d\n", pst->prop[BATT_ZY0603_CHECK_RC_SFR]);
+	//chg_err("read sfr success, sfr err=%d\n", pst->prop[BATT_ZY0603_CHECK_RC_SFR]);
 
 	if(pst->prop[BATT_ZY0603_CHECK_RC_SFR]) {
 		return true;
@@ -9156,7 +9156,7 @@ static bool fg_zy0603_get_afi_update_done(void)
 		chg_err("read afi update fail, rc=%d\n", rc);
 		return false;
 	}
-	chg_err("read afi update success, afi update done=%d\n", pst->prop[BATT_AFI_UPDATE_DONE]);
+	// chg_err("read afi update success, afi update done=%d\n", pst->prop[BATT_AFI_UPDATE_DONE]);
 	if(pst->prop[BATT_AFI_UPDATE_DONE]) {
 		return true;
 	} else {

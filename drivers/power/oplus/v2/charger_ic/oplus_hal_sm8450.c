@@ -4013,8 +4013,8 @@ static bool fg_zy0603_get_afi_update_done(struct battery_chg_dev *bcdev)
 		return false;
 	}
 
-	chg_info("read afi update success, afi update done=%d\n",
-		 pst->prop[BATT_AFI_UPDATE_DONE]);
+	// chg_info("read afi update success, afi update done=%d\n",
+	// 	 pst->prop[BATT_AFI_UPDATE_DONE]);
 
 	if (pst->prop[BATT_AFI_UPDATE_DONE]) {
 		return true;

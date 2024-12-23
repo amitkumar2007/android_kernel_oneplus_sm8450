@@ -5449,9 +5449,9 @@ static void oplus_fg_soft_reset_work(struct work_struct *work)
 		chip->fg_check_ibat_cnt = 0;
 	}
 
-	chg_info("reset_done [%s] ibat_cnt[%d] fail_cnt[%d] \n",
-		chip->fg_soft_reset_done == true ?"true":"false",
-		chip->fg_check_ibat_cnt, chip->fg_soft_reset_fail_cnt);
+	//chg_info("reset_done [%s] ibat_cnt[%d] fail_cnt[%d] \n",
+	//	chip->fg_soft_reset_done == true ?"true":"false",
+	//	chip->fg_check_ibat_cnt, chip->fg_soft_reset_fail_cnt);
 }
 
 static void oplus_wired_chg_check_work(struct work_struct *work)

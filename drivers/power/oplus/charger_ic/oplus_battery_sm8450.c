@@ -8490,7 +8490,7 @@ static int smbchg_charging_disable(void)
 		chg_err("set disable charging fail, rc=%d\n", rc);
 	} else {
 		bcdev->chg_en = false;
-		chg_err("set disable charging sucess.\n");
+		// chg_err("set disable charging sucess.\n");
 	}
 	mutex_unlock(&bcdev->chg_en_lock);
 
@@ -9302,7 +9302,7 @@ int oplus_sm8150_get_pd_type(void)
 			is_pd_type = 0;
 		return is_pd_type;
 	}
-	chg_err("oplus_sm8150_get_pd_type, pst->prop[prop_id]=%d\n", pst->prop[prop_id]);
+	// chg_err("oplus_sm8150_get_pd_type, pst->prop[prop_id]=%d\n", pst->prop[prop_id]);
 	switch (pst->prop[prop_id]) {
 		case POWER_SUPPLY_USB_TYPE_PD:
 		case POWER_SUPPLY_USB_TYPE_PD_DRP:
@@ -10355,7 +10355,7 @@ static bool fg_zy0603_check_rc_sfr(void)
 		chg_err("read sfr fail, rc=%d\n", rc);
 		return false;
 	}
-	chg_err("read sfr success, sfr err=%d\n", pst->prop[BATT_ZY0603_CHECK_RC_SFR]);
+	//chg_err("read sfr success, sfr err=%d\n", pst->prop[BATT_ZY0603_CHECK_RC_SFR]);
 
 	if(pst->prop[BATT_ZY0603_CHECK_RC_SFR]) {
 		return true;
@@ -10405,7 +10405,7 @@ static bool fg_zy0603_get_afi_update_done(void)
 		chg_err("read afi update fail, rc=%d\n", rc);
 		return false;
 	}
-	chg_err("read afi update success, afi update done=%d\n", pst->prop[BATT_AFI_UPDATE_DONE]);
+	// chg_err("read afi update success, afi update done=%d\n", pst->prop[BATT_AFI_UPDATE_DONE]);
 	if(pst->prop[BATT_AFI_UPDATE_DONE]) {
 		return true;
 	} else {

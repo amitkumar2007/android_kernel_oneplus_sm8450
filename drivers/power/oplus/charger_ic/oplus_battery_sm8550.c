@@ -7956,7 +7956,7 @@ static int smbchg_charging_enable(void)
 			chg_err("set disable charging fail, rc=%d\n", rc);
 		} else {
 			bcdev->chg_en = false;
-			chg_err("set disable charging sucess.\n");
+			// chg_err("set disable charging sucess.\n");
 		}
 	} else {
 		rc = write_property_id(bcdev, pst, BATT_CHG_EN, 1);
@@ -8725,7 +8725,7 @@ static int smbchg_charging_disable(void)
 		chg_err("set disable charging fail, rc=%d\n", rc);
 	} else {
 		bcdev->chg_en = false;
-		chg_err("set disable charging sucess.\n");
+		// chg_err("set disable charging sucess.\n");
 	}
 	mutex_unlock(&bcdev->chg_en_lock);
 
@@ -9486,7 +9486,7 @@ int oplus_sm8150_get_pd_type(void)
 			is_pd_type = 0;
 		return is_pd_type;
 	}
-	chg_err("oplus_sm8150_get_pd_type, pst->prop[prop_id]=%d\n", pst->prop[prop_id]);
+	// chg_err("oplus_sm8150_get_pd_type, pst->prop[prop_id]=%d\n", pst->prop[prop_id]);
 	switch (pst->prop[prop_id]) {
 	case POWER_SUPPLY_USB_TYPE_PD:
 	case POWER_SUPPLY_USB_TYPE_PD_DRP:

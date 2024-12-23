@@ -59,7 +59,7 @@ int oplus_get_quirks_plug_status(int type) {
 	if(oplus_is_vooc_project() != DUAL_BATT_150W && oplus_is_vooc_project() != DUAL_BATT_240W)
 		return 0;
 	mask = 1 << type;
-	chg_err(":%d, mask:%d\n", chip->quirks_plugin_status, (chip->quirks_plugin_status & mask) >> type);
+	// chg_err(":%d, mask:%d\n", chip->quirks_plugin_status, (chip->quirks_plugin_status & mask) >> type);
 	return (chip->quirks_plugin_status & mask) >> type;
 }
 
@@ -76,7 +76,7 @@ int oplus_set_quirks_plug_status(int type, int status) {
 	enable = status << type;
 	mask = 1 << type;
 	chip->quirks_plugin_status = (chip->quirks_plugin_status & ~mask) | (enable & mask);
-	chg_err(":%d, mask:%d,enable:%d,type:%d,status:%d\n", chip->quirks_plugin_status, mask, enable, type, status);
+	// chg_err(":%d, mask:%d,enable:%d,type:%d,status:%d\n", chip->quirks_plugin_status, mask, enable, type, status);
 	return 0;
 }
 
@@ -230,8 +230,8 @@ int oplus_quirks_keep_connect_status(void) {
 	}
 	if(oplus_is_vooc_project() == DUAL_BATT_150W || oplus_is_vooc_project() == DUAL_BATT_240W) {
 		if (chip->keep_connect) {
-			pps_err("keep_connect!:last_plugin_status:%d, keep_connect:%d, keep_connect_jiffies:%lu, jiffies:%lu\n",
-					chip->last_plugin_status, chip->keep_connect, chip->keep_connect_jiffies, jiffies);
+			// pps_err("keep_connect!:last_plugin_status:%d, keep_connect:%d, keep_connect_jiffies:%lu, jiffies:%lu\n",
+			//		chip->last_plugin_status, chip->keep_connect, chip->keep_connect_jiffies, jiffies);
 			return 1;
 		}
 	}
