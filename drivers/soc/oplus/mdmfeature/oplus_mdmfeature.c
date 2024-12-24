@@ -84,8 +84,9 @@ static ssize_t mdmfeature_write(struct file *file, const char __user * buf,
 {
         /*just for test*/
         if (count > SMEM_OPLUS_FEATURE_MAP_SZ) {
-                count = SMEM_OPLUS_FEATURE_MAP_SZ;
+                return -EFAULT;
         }
+
         if (count > *ppos) {
                 count -= *ppos;
         }
@@ -122,13 +123,27 @@ static unsigned int mdmfeature_poll (struct file *file, struct poll_table_struct
         return ptr;
 }
 
+static int get_mdmfeature_buf_end_index(void)
+{
+        int i = 0;
+        for (i = 0;i < SMEM_OPLUS_FEATURE_MAP_SZ;i++) {
+                if (mdmfeature_buf[i] == '\0') {
+                        break;
+                }
+        }
+        return i;
+}
+
 static ssize_t mdmfeature_read(struct file *file, char __user *buf,
                 size_t count, loff_t *ppos)
 {
         size_t size = 0;
 
         if (count > SMEM_OPLUS_FEATURE_MAP_SZ) {
-                count = SMEM_OPLUS_FEATURE_MAP_SZ;
+                return -EFAULT;
+        }
+        if (get_mdmfeature_buf_end_index() == SMEM_OPLUS_FEATURE_MAP_SZ) {
+                return -EFAULT;
         }
         size = count < strlen(mdmfeature_buf) ? count : strlen(mdmfeature_buf);
 
@@ -239,12 +254,27 @@ static struct miscdevice mdmfeature_device = {
         MISC_DYNAMIC_MINOR, "mdmfeature", &mdmfeature_device_fops
 };
 
+void mdmfeature_init_smem(void)
+{
+        int ret;
 
+        ret = qcom_smem_alloc(QCOM_SMEM_HOST_ANY, SMEM_OPLUS_FEATURE_MAP,
+                SMEM_OPLUS_FEATURE_MAP_SZ);
+
+        if (ret < 0 && ret != -EEXIST) {
+                pr_err("%s:unable to allocate dp_info \n", __func__);
+                return;
+        }
+}
 
 static int __init mdmfeature_init(void)
 {
         int ret = -1;
+        mdmfeature_init_smem();
         manifest_parent = proc_mkdir("oplusManifest", NULL);
+        if (!manifest_parent) {
+            return -1;
+        }
 #if IS_MODULE(CONFIG_OPLUS_FEATURE_SIMCARDNUM)
         if (sim_card_num[0] == '0') {
                 update_manifest(MDMFEATURE_UPDATE_SSSS);
@@ -256,6 +286,9 @@ static int __init mdmfeature_init(void)
 #endif
         init_waitqueue_head(&mdmfeature_wq);
         ret = misc_register(&mdmfeature_device);
+        if (ret < 0) {
+                proc_remove(manifest_parent);
+        }
         printk("mdmfeature_init ret = %d done\n", ret);
         return ret;
 }
