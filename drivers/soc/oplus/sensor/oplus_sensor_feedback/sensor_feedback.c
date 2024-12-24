@@ -24,8 +24,15 @@
 #include <linux/version.h>
 
 #include "sensor_feedback.h"
+#if defined(CONFIG_OPLUS_FEATURE_FEEDBACK) || defined(CONFIG_OPLUS_FEATURE_FEEDBACK_MODULE)
+#include <soc/oplus/system/kernel_fb.h>
+#endif
 
 #define ALIGN4(s) ((sizeof(s) + 3)&(~0x3))
+
+#if (LINUX_VERSION_CODE >= KERNEL_VERSION(6, 1, 0))
+#define PDE_DATA(inode) pde_data(inode)
+#endif /* KERNEL_VERSION(6, 1, 0) */
 
 struct msm_rpmh_master_stats {
 	uint32_t version_id;
@@ -74,7 +81,7 @@ struct msm_rpmh_master_data {
 #define SENSOR_DEBUG_MEMORY_TYPE      "20006"
 
 #define PHY_SENSOR_NUM          18
-#define VIR_SENSOR_NUM          15
+#define VIR_SENSOR_NUM          30
 
 //extern int oplus_subsystem_sleeptime(char *name, u64 *sleeptime);
 static struct sensor_fb_cxt *g_sensor_fb_cxt = NULL;
@@ -111,6 +118,9 @@ struct sensor_fb_conf g_fb_conf[] = {
 	{PS_DYNAMIC_CALI_ID, "device_ps_dynamic_cali", SENSOR_DEBUG_DEVICE_TYPE},
 	{PS_ZERO_CALI_ID, "device_ps_zero_cali", SENSOR_DEBUG_DEVICE_TYPE},
 	{PS_ENABLE_FAIL_ID, "device_ps_enable_fail", SENSOR_DEBUG_DEVICE_TYPE},
+	{PS_ABNORMAL_OFFSET_CALI_ID, "device_ps_abnormal_offset_cali", SENSOR_DEBUG_DEVICE_TYPE},
+	{PS_SET_OFFSET_RETRY_ID, "device_ps_set_offset_retry", SENSOR_DEBUG_DEVICE_TYPE},
+	{PS_RECOVER_DEVICE_ID, "device_ps_recover_device", SENSOR_DEBUG_DEVICE_TYPE},
 
 
 	{ALS_INIT_FAIL_ID, "device_als_init_fail", SENSOR_DEVICE_TYPE},
@@ -121,7 +131,9 @@ struct sensor_fb_conf g_fb_conf[] = {
 	{ALS_FIRST_REPORT_DELAY_COUNT_ID, "device_als_rpt_delay", SENSOR_DEBUG_DEVICE_TYPE},
 	{ALS_ORIGIN_DATA_TO_ZERO_ID, "device_als_to_zero", SENSOR_DEBUG_DEVICE_TYPE},
 	{ALS_CALI_DATA_ID, "device_als_cali_data", SENSOR_DEBUG_DEVICE_TYPE},
-        {ALS_CG_RPT_INFO_ID, "device_als_cg_rpt_info", SENSOR_DEBUG_DEVICE_TYPE},
+	{ALS_CG_RPT_INFO_ID, "device_als_cg_rpt_info", SENSOR_DEBUG_DEVICE_TYPE},
+	{ALS_RECOVER_DEVICE_ID, "device_als_recover_device", SENSOR_DEBUG_DEVICE_TYPE},
+	{ALS_FIFO_RECOVER_DEVICE_ID, "device_als_fifo_recover_device", SENSOR_DEBUG_DEVICE_TYPE},
 
 
 	{ACCEL_INIT_FAIL_ID, "device_acc_init_fail", SENSOR_DEVICE_TYPE},
@@ -145,6 +157,8 @@ struct sensor_fb_conf g_fb_conf[] = {
 	{GYRO_FIRST_REPORT_DELAY_COUNT_ID, "device_gyro_rpt_delay", SENSOR_DEBUG_DEVICE_TYPE},
 	{GYRO_ORIGIN_DATA_TO_ZERO_ID, "device_gyro_to_zero", SENSOR_DEBUG_DEVICE_TYPE},
 	{GYRO_CALI_DATA_ID, "device_gyro_cali_data", SENSOR_DEBUG_DEVICE_TYPE},
+	{GYRO_DATA_BLOCK_ID, "device_gyro_data_block", SENSOR_DEVICE_TYPE},
+	{GYRO_SUB_DATA_BLOCK_ID, "device_gyro_sub_data_block", SENSOR_DEVICE_TYPE},
 
 
 	{MAG_INIT_FAIL_ID, "device_mag_init_fail", SENSOR_DEVICE_TYPE},
@@ -174,6 +188,7 @@ struct sensor_fb_conf g_fb_conf[] = {
 	{HALL_I2C_ERR_ID, "device_hall_i2c_err", SENSOR_DEVICE_TYPE},
 
 	{FOLD_DEVICE_FOLDE_COUNT_ID, "device_fold_count", SENSOR_DEVICE_TYPE},
+	{FOLD_DEVICE_USE_HALL_ANGLE_COUNT_ID, "device_use_hall_angle_count", SENSOR_DEVICE_TYPE},
 
 	{FREE_FALL_TRIGGER_ID, "device_free_fall", SENSOR_DEVICE_TYPE},
 
@@ -181,6 +196,7 @@ struct sensor_fb_conf g_fb_conf[] = {
 	{POWER_WAKE_UP_RATE_ID, "debug_power_wakeup_rate", SENSOR_DEBUG_POWER_TYPE},
 	{POWER_ADSP_SLEEP_RATIO_ID, "power_adsp_sleep_ratio", SENSOR_POWER_TYPE},
 	{POWER_ADSP_SLEEP_STATS_ID, "power_adsp_sleep_stats", SENSOR_POWER_TYPE},
+	{POWER_ISLAND_EXT_CNT_ID, "debug_power_island_ext_cnt", SENSOR_DEBUG_POWER_TYPE},
 
 	{POWER_ACCEL_INFO_ID, "debug_power_acc_info", SENSOR_DEBUG_POWER_TYPE},
 	{POWER_GYRO_INFO_ID, "debug_power_gyro_info", SENSOR_DEBUG_POWER_TYPE},
@@ -200,6 +216,23 @@ struct sensor_fb_conf g_fb_conf[] = {
 	{POWER_PRESSURE_INFO_ID, "debug_power_pressure_info", SENSOR_DEBUG_POWER_TYPE},
 	{POWER_SAR_INFO_ID, "debug_power_sar_info", SENSOR_DEBUG_POWER_TYPE},
 	{POWER_SARS_INFO_ID, "debug_power_sars_info", SENSOR_DEBUG_POWER_TYPE},
+	{POWER_OIS_SYSTEM_INFO_ID, "debug_power_ois_system_info", SENSOR_DEBUG_POWER_TYPE},
+	{POWER_DIRECT_CHANNEL_INFO_ID, "debug_power_direct_channel_info", SENSOR_DEBUG_POWER_TYPE},
+	{POWER_SHAKING_INFO_ID, "debug_power_shaking_info", SENSOR_DEBUG_POWER_TYPE},
+	{POWER_LAY_DETECT_INFO_ID, "debug_power_lay_detect_info", SENSOR_DEBUG_POWER_TYPE},
+	{POWER_GESTURE_PROX_INFO_ID, "debug_power_gesture_prox_info", SENSOR_DEBUG_POWER_TYPE},
+	{POWER_PHONE_PROX_INFO_ID, "debug_power_phone_prox_info", SENSOR_DEBUG_POWER_TYPE},
+	{POWER_EXPLORER_GYRO_INFO_ID, "debug_power_explorer_gyro_info", SENSOR_DEBUG_POWER_TYPE},
+	{POWER_HINGE_DETECT_INFO_ID, "debug_power_hinge_detect_info", SENSOR_DEBUG_POWER_TYPE},
+	{POWER_FOLD_STATE_INFO_ID, "debug_power_fold_state_info", SENSOR_DEBUG_POWER_TYPE},
+	{POWER_OPLUS_CAMERA_ORIENT_INFO_ID, "debug_power_oplus_camera_orient_info", SENSOR_DEBUG_POWER_TYPE},
+	{POWER_TRESTLE_HALL_INFO_ID, "debug_power_trestle_hall_info", SENSOR_DEBUG_POWER_TYPE},
+	{POWER_FOLD_FUSION_LIGHT_INFO_ID, "debug_power_fold_fusion_light_info", SENSOR_DEBUG_POWER_TYPE},
+	{POWER_PAD_ALS_INFO_ID, "debug_power_pad_als_info", SENSOR_DEBUG_POWER_TYPE},
+	{POWER_PAD_WISE_RGB_INFO_ID, "debug_power_pad_wise_rgb_info", SENSOR_DEBUG_POWER_TYPE},
+	{POWER_POCKET_INFO_ID, "debug_power_pocket_info", SENSOR_DEBUG_POWER_TYPE},
+	{POWER_SUB_DEVICE_ORIENT_INFO_ID, "debug_power_sub_device_orient_info", SENSOR_DEBUG_POWER_TYPE},
+
 
 	{DOUBLE_TAP_REPORTED_ID, "device_double_tap_reported", SENSOR_DEBUG_DEVICE_TYPE},
 	{DOUBLE_TAP_PREVENTED_BY_NEAR_ID, "device_double_tap_prevented_by_near", SENSOR_DEBUG_DEVICE_TYPE},
@@ -256,6 +289,21 @@ static char *virtual_sensor_list[VIR_SENSOR_NUM] =
 	"camera_protect",
 	"elevator_detect",
 	"ois_system",
+	"direct_channel",
+	"shaking",
+	"lay_detect",
+	"gesture_prox",
+	"phone_prox",
+	"explorer_gyro",
+	"hinge_detect",
+	"fold_state",
+	"oplus_camera_orient",
+	"trestle_hall",
+	"fold_fusion_light",
+	"pad_als",
+	"pad_wise_rgb",
+	"pocket",
+	"sub_device_orient",
 };
 void send_uevent_to_fb(int monitor_info) {
 	struct device *dev=NULL;
@@ -375,7 +423,7 @@ static void statistical_subsys_sleep_info(void) {
 		g_subsys_sleep_stats.sleep_info[index].max = max;
 		g_subsys_sleep_stats.sleep_info[index].avr = avr;
 
-		pr_info("subsys_sleep_stats: subsys_name=%s, cnt=%d, max=%d, min=%d, avr=%d\n",
+		pr_info("subsys_sleep_stats: subsys_name=%s, cnt=%d, max=%llu, min=%llu, avr=%llu\n",
 				g_subsys_sleep_stats.sleep_info[index].name, g_subsys_sleep_stats.count, max, min, avr);
 	}
 }
@@ -436,13 +484,13 @@ static void cal_subsystem_sleep_ratio(struct subsystem_desc *subsystem_desc) {
 			subsys_sleep_ratio = subsys_sleep * 100 / ap_sleep;
 			subsystem_desc[index].subsys_sleep_ratio = subsys_sleep_ratio;
 
-			pr_info("subsys_sleep_ratio of %s: subsys*100/ap = %d*100/%d=%d\n",
+			pr_info("subsys_sleep_ratio of %s: subsys*100/ap = %llu*100/%llu=%llu\n",
 				subsystem_desc[index].subsys_name, subsys_sleep, ap_sleep, subsys_sleep_ratio);
 
 			if (ap_sleep > (24 * 3600 * 1000 / SLEEP_INFO_CNT)) {
 				g_subsys_sleep_stats.sleep_info[index].arr[g_subsys_sleep_stats.count] = subsystem_desc[index].subsys_sleep_ratio;
 				stats_cnt = true;
-				pr_info("subsys_sleep_stats %s[%d]: subsys*100/ap = %d\n",
+				pr_info("subsys_sleep_stats %s[%d]: subsys*100/ap = %llu\n",
 					subsystem_desc[index].subsys_name, g_subsys_sleep_stats.count,
 					g_subsys_sleep_stats.sleep_info[index].arr[g_subsys_sleep_stats.count]);
 			}
@@ -457,6 +505,9 @@ static void cal_subsystem_sleep_ratio(struct subsystem_desc *subsystem_desc) {
 							adsp_sleep_ratio_fied,
 							subsystem_desc[index].subsys_name,
 							subsys_sleep_ratio);
+					#if defined(CONFIG_OPLUS_FEATURE_FEEDBACK) || defined(CONFIG_OPLUS_FEATURE_FEEDBACK_MODULE)
+					oplus_kevent_fb(FB_SENSOR, SENSOR_POWER_TYPE, payload);
+					#endif
 			}
 		}
 	}
@@ -476,6 +527,9 @@ static void cal_subsystem_sleep_ratio(struct subsystem_desc *subsystem_desc) {
 					adsp_sleep_stats_fied,
 					subsystem_desc[index].subsys_name,
 					subsys_sleep_stats);
+			#if defined(CONFIG_OPLUS_FEATURE_FEEDBACK) || defined(CONFIG_OPLUS_FEATURE_FEEDBACK_MODULE)
+			oplus_kevent_fb(FB_SENSOR, SENSOR_POWER_TYPE, payload);
+			#endif
 		}
 		reset_subsys_sleep_stats();
 	}
@@ -545,7 +599,7 @@ static ssize_t hal_info_store(struct device *dev,
 
 	pr_info("hal_info_store\n");
 
-	err = sscanf(buf, "%u %u %31s", &event_id, &event_ct, strbuf);
+	err = sscanf(buf, "%hu %hu %31s", &event_id, &event_ct, strbuf);
 	if (err < 0) {
 		pr_err("hal_info_store error: err = %d\n", err);
 		return count;
@@ -566,6 +620,9 @@ static ssize_t hal_info_store(struct device *dev,
 				strbuf);
 	pr_info("payload =%s\n", payload);
 
+	#if defined(CONFIG_OPLUS_FEATURE_FEEDBACK) || defined(CONFIG_OPLUS_FEATURE_FEEDBACK_MODULE)
+	oplus_kevent_fb(FB_SENSOR, g_fb_conf[index].fb_event_id, payload);
+	#endif
 	return count;
 }
 
@@ -781,7 +838,7 @@ int procce_special_event_id(unsigned short event_id, int count,
 			}
 		}
 		ret = 1;
-	} else if (event_id >= POWER_ACCEL_INFO_ID && event_id <= POWER_SARS_INFO_ID) {
+	} else if (event_id >= POWER_ACCEL_INFO_ID && event_id <= POWER_SUB_DEVICE_ORIENT_INFO_ID) {
 		index = find_event_id(event_id);
 		if (index >= 0) {
 			pr_info("%s: req_count:%d, wakeup_rate:%d\n",
@@ -803,12 +860,16 @@ int procce_special_event_id(unsigned short event_id, int count,
 			sensor_fb_cxt->fb_smem.event[count].buff[1]);
 		for (ii = 0; ii < VIR_SENSOR_NUM; ii++) {
 			if (sensor_fb_cxt->fb_smem.event[count].buff[0] & (1 << ii)) {
-				pr_info("enable_virt_sns[ii]: %s\n", virtual_sensor_list[ii]);
+				pr_info("enable_virt_sns[%d]: %s, in_island %d\n",
+					ii, virtual_sensor_list[ii],
+					(sensor_fb_cxt->fb_smem.event[count].buff[2] >> ii) & 1);
 			}
 		}
 		for (ii = 0; ii < PHY_SENSOR_NUM; ii++) {
 			if (sensor_fb_cxt->fb_smem.event[count].buff[1] & ((1 << ii))) {
-				pr_info("enable_phy_sns[ii]: %s \n", physical_sensor_list[ii]);
+				pr_info("enable_phy_sns[%d]: %s, in_island %d\n",
+					ii, physical_sensor_list[ii],
+					(sensor_fb_cxt->fb_smem.event[count].buff[3] >> ii) & 1);
 			}
 		}
 		ret = 1;
@@ -818,6 +879,9 @@ int procce_special_event_id(unsigned short event_id, int count,
 			sensor_fb_cxt->fb_smem.event[count].buff[1],
 			sensor_fb_cxt->fb_smem.event[count].buff[2],
 			sensor_fb_cxt->fb_smem.event[count].buff[3]);
+		ret = 1;
+	} else if (event_id == POWER_ISLAND_EXT_CNT_ID) {
+		pr_info("sensor_power_monitor: last 5 min, island exit cnt %d", (int)sensor_fb_cxt->fb_smem.event[count].buff[0]);
 		ret = 1;
 	}
 
@@ -834,8 +898,13 @@ static int parse_shr_info(struct sensor_fb_cxt *sensor_fb_cxt)
 	unsigned char payload[1024] = {0x00};
 	int fb_len = 0;
 	unsigned char detail_buff[128] = {0x00};
+	uint16_t adsp_event_counts = 0;
 
-	for (count = 0; count < sensor_fb_cxt->adsp_event_counts; count ++) {
+	spin_lock(&sensor_fb_cxt->rw_lock);
+	adsp_event_counts = sensor_fb_cxt->adsp_event_counts;
+	spin_unlock(&sensor_fb_cxt->rw_lock);
+
+	for (count = 0; count < adsp_event_counts; count ++) {
 		event_id = sensor_fb_cxt->fb_smem.event[count].event_id;
 		pr_info("event_id =%d, count =%d\n", event_id, count);
 
@@ -865,6 +934,10 @@ static int parse_shr_info(struct sensor_fb_cxt *sensor_fb_cxt)
 				detail_buff,
 				sensor_fb_cxt->fb_smem.event[count].name);
 		pr_info("payload1 =%s\n", payload);
+#if defined(CONFIG_OPLUS_FEATURE_FEEDBACK) || defined(CONFIG_OPLUS_FEATURE_FEEDBACK_MODULE)
+		oplus_kevent_fb(FB_SENSOR, g_fb_conf[index].fb_event_id, payload);
+		pr_info("send oplus kevent fb\n");
+#endif
 	}
 
 	return ret;
