@@ -32,7 +32,7 @@
 #define assert(expression) {\
 	if (!expression) {\
 		(void)panic(\
-			"assertion %s,%d"\
+			"assertion %s,%d", \
 			__FILE__, __LINE__);\
 	}\
 }
@@ -66,5 +66,6 @@ struct device_ops {
 
 int oplus_ir_to_hw_data(struct ir_to_hw_t *ir_to_hw_config, enum ir_interface hw_intf);
 int ir_register_device(struct device_ops *ops, enum ir_interface inf, void *priv, char *name);
+int ir_unregister_device(enum ir_interface inf);
 
 #endif/*__OPLUS_IR_CORE_H__*/

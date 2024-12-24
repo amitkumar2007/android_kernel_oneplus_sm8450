@@ -16,6 +16,7 @@
 #include <linux/of_gpio.h>
 #include <linux/uaccess.h>
 #include <linux/slab.h>
+#include <linux/version.h>
 
 #include "oplus_ir_core.h"
 #include "oplus_ir_spi.h"
@@ -168,9 +169,9 @@ int ir_spi_file_write(void *priv, struct pattern_params *param, enum ir_interfac
 	ir_to_hw.ir_frequency = param->carrier_freq;
 	ir_to_hw.pattern = &param->pattern[0];
 	ir_to_hw.pattern_length = param->size;
-	if (oplus_ir_to_hw_data(&ir_to_hw, IR_HW_SPI) < 0) {
-		pr_info("oplus_ir_to_hw_data error! = %d\n");
-		retval = -EINVAL;
+	retval = oplus_ir_to_hw_data(&ir_to_hw, IR_HW_SPI);
+	if (retval < 0) {
+		pr_info("oplus_ir_to_hw_data error! = %d\n", retval);
 		goto extit;
 	}
 
@@ -206,6 +207,8 @@ static int oplus_ir_spi_probe(struct spi_device *spi)
 
 	ret = ir_register_device(&spi_ops, IR_HW_SPI, oplus_ir_spi_data, "SPI");
 	if (ret < 0) {
+		kfree(oplus_ir_spi_data);
+		oplus_ir_spi_data = NULL;
 		pr_err("oplus_ir_spi: Failed to regiser ir device\n");
 		goto end;
 	}
@@ -216,6 +219,9 @@ static int oplus_ir_spi_probe(struct spi_device *spi)
 	order = get_order(SPI_IR_STACTIC_PAGE_MAX_SIZE);
 	oplus_ir_spi_data->static_page = alloc_pages(GFP_KERNEL, order);
 	if (!oplus_ir_spi_data->static_page) {
+		ir_unregister_device(IR_HW_SPI);
+		kfree(oplus_ir_spi_data);
+		oplus_ir_spi_data = NULL;
 		pr_err("oplus_ir_spi: Failed to alloc_pages!\n");
 		return -ENOMEM;
 	}
@@ -225,11 +231,30 @@ end:
 	return ret;
 }
 
+#if (LINUX_VERSION_CODE >= KERNEL_VERSION(6, 1, 0))
+static void oplus_ir_spi_remove(struct spi_device *spi)
+#else /* KERNEL_VERSION(6, 1, 0) */
 static int oplus_ir_spi_remove(struct spi_device *spi)
+#endif /* KERNEL_VERSION(6, 1, 0) */
 {
 	struct oplus_ir_spi_t *oplus_ir_data = spi_get_drvdata(spi);
-	kfree(oplus_ir_data);
+
+	if (oplus_ir_data) {
+		if (oplus_ir_data->static_page) {
+			u32 order = 0;
+			order = get_order(SPI_IR_STACTIC_PAGE_MAX_SIZE);
+			__free_pages(oplus_ir_data->static_page, order);
+			oplus_ir_data->static_page = NULL;
+		}
+
+		ir_unregister_device(IR_HW_SPI);
+		kfree(oplus_ir_data);
+		oplus_ir_data = NULL;
+	}
+
+#if (LINUX_VERSION_CODE < KERNEL_VERSION(6, 1, 0))
 	return 0;
+#endif /* KERNEL_VERSION(6, 1, 0) */
 }
 
 static const struct spi_device_id oplus_ir_spi_id_table[] = {

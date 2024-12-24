@@ -167,7 +167,7 @@ int ir_pwm_file_write(void *priv, struct pattern_params *param, enum ir_interfac
 	hd_uration = ((IR_PWM_SRC_CLOCK_BASE * 10) / hw_frequency + 5) / 10;
 
 	hd_uration--;
-	ld_uration = hd_uration,
+	ld_uration = hd_uration;
 
 	hw_frequency = ((IR_PWM_SRC_CLOCK_BASE * 10) / (hd_uration + 1) + 5) / 10;
 	hw_wave_len = ONESECOND_X100000 / (u64) hw_frequency;
@@ -240,6 +240,8 @@ static int oplus_ir_pwm_probe(struct platform_device *pdev)
 	ret = ir_register_device(&pwm_ops, IR_HW_PWM, pwm_ir, "PWM");
 	if (ret < 0) {
 		pr_err("oplus_pwm_ir:Failed to regiser ir device\n");
+		kfree(pwm_ir);
+		pwm_ir = NULL;
 		goto end;
 	}
 	parse_hw_pwm_config(&pdev->dev, pwm_ir);
@@ -252,6 +254,7 @@ static int oplus_ir_pwm_remove(struct platform_device *pdev)
 {
 	struct opus_pwm_ir_t *pwm_ir = platform_get_drvdata(pdev);
 
+	ir_unregister_device(IR_HW_PWM);
 	pr_info("oplus_pwm_ir: kookong_ir_pwm_remove call\n");
 
 	kfree(pwm_ir);

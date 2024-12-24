@@ -124,6 +124,8 @@ static int oplus_ir_uart_probe(struct platform_device *pdev)
 	ir_uart->dev = &pdev->dev;
 	ret = ir_register_device(&uart_ops, IR_HW_UART, ir_uart, "UART");
 	if (ret < 0) {
+		kfree(ir_uart);
+		ir_uart = NULL;
 		pr_err("oplus_ir_uart: Failed to regiser ir device\n");
 		goto end;
 	}
@@ -135,10 +137,12 @@ end:
 
 static int oplus_ir_uart_remove(struct platform_device *pdev)
 {
-	struct oplus_ir_uart_t *pwm_ir = platform_get_drvdata(pdev);
+	struct oplus_ir_uart_t *ir_uart = platform_get_drvdata(pdev);
 
 	pr_info("oplus_ir_uart: oplus_ir_uart_remove call\n");
-	kfree(pwm_ir);
+	ir_unregister_device(IR_HW_UART);
+	kfree(ir_uart);
+	ir_uart = NULL;
 	return 0;
 }
 
