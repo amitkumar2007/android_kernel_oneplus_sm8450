@@ -393,6 +393,7 @@ struct aw8697 {
 	struct hrtimer timer;
 	struct work_struct vibrator_work;
 	struct delayed_work rtp_work;
+	struct work_struct rtp_key_work;
 	struct work_struct rtp_single_cycle_work;
 	struct work_struct rtp_regroup_work;
 	struct delayed_work ram_work;
@@ -585,6 +586,8 @@ struct aw8697_que_seq {
 #define OS12_NEW_RING_END 89
 #define OPLUS_RING_START 161
 #define OPLUS_RING_END 170
+#define OS14_NEW_RING_START 371
+#define OS14_NEW_RING_END 410
 
 #define AW8697_WAVEFORM_INDEX_CS_PRESS 16
 #define AW8697_WAVEFORM_INDEX_TRANSIENT 8

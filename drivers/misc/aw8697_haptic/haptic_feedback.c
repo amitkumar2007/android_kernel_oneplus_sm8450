@@ -19,7 +19,9 @@
 #include <linux/workqueue.h>
 #include <linux/kthread.h>
 #include <linux/sched/clock.h>
+#if defined(CONFIG_OPLUS_FEATURE_FEEDBACK) || defined(CONFIG_OPLUS_FEATURE_FEEDBACK_MODULE)
 #include <soc/oplus/system/kernel_fb.h>
+#endif
 #include "haptic_feedback.h"
 
 static struct oplus_haptic_track *g_haptic_track_chip;
@@ -353,6 +355,9 @@ static void oplus_haptic_track_upload_info_dwork(struct work_struct *work)
 	if ((!chip) || (!chip->dcs_info))
 		return;
 
+#if defined(CONFIG_OPLUS_FEATURE_FEEDBACK) || defined(CONFIG_OPLUS_FEATURE_FEEDBACK_MODULE)
+	ret = fb_kevent_send_to_user(chip->dcs_info);
+#endif
 	if (!ret) {
 		complete(&chip->trigger_ack);
 	} else if (chip->fb_retry_cnt > 0) {
@@ -446,8 +451,8 @@ static ssize_t dev_event_track_show(struct device *dev, struct device_attribute 
 static ssize_t dev_event_track_store(struct device *dev, struct device_attribute *attr,
 				     const char *buf, size_t len)
 {
-	uint8_t track_type = 0;
-	uint8_t reg_addr = 0;
+	uint32_t track_type = 0;
+	uint32_t reg_addr = 0;
 	uint32_t err_code = 0;
 
 	if (sscanf(buf, "%d %x %d", &track_type, &reg_addr, &err_code) == 3) {
@@ -472,7 +477,7 @@ static ssize_t dev_fre_cail_track_show(struct device *dev, struct device_attribu
 static ssize_t dev_fre_cail_track_store(struct device *dev, struct device_attribute *attr,
 					const char *buf, size_t len)
 {
-	uint8_t track_type = 0;
+	uint32_t track_type = 0;
 	uint32_t cali_data = 0;
 	uint32_t result_flag = 0;	/* 0 is success, 1 is fail */
 	char fail_info[MAX_FAIL_INFO_LEN];
@@ -501,7 +506,7 @@ static ssize_t dev_mem_alloc_track_show(struct device *dev, struct device_attrib
 static ssize_t dev_mem_alloc_track_store(struct device *dev, struct device_attribute *attr,
 					 const char *buf, size_t len)
 {
-	uint8_t track_type = 0;
+	uint32_t track_type = 0;
 	uint32_t alloc_len = 0;
 
 	if (sscanf(buf, "%d %x", &track_type, &alloc_len) == 2) {

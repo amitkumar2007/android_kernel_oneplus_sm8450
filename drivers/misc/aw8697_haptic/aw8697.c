@@ -23,6 +23,7 @@
 #include "aw8697.h"
 #include "aw8697_reg.h"
 #include "aw8697_config.h"
+#include "aw8697_rtp_key_data.h"
 #ifdef OPLUS_FEATURE_CHG_BASIC
 #include <linux/proc_fs.h>
 #include <linux/pm_qos.h>
@@ -948,6 +949,99 @@ static char aw8697_rtp_name_162Hz[][AW8697_RTP_NAME_MAX] = {
     {"500ms_RTP_320.bin"},
     {"AT500ms_RTP_321.bin"},
 
+        {"aw8697_reserved_322.bin"},
+	{"aw8697_reserved_323.bin"},
+	{"aw8697_reserved_324.bin"},
+	{"aw8697_reserved_325.bin"},
+	{"aw8697_reserved_326.bin"},
+	{"aw8697_reserved_327.bin"},
+	{"aw8697_reserved_328.bin"},
+	{"aw8697_reserved_329.bin"},
+	{"aw8697_reserved_330.bin"},
+	{"aw8697_reserved_331.bin"},
+	{"aw8697_reserved_332.bin"},
+	{"aw8697_reserved_333.bin"},
+	{"aw8697_reserved_334.bin"},
+	{"aw8697_reserved_335.bin"},
+	{"aw8697_reserved_336.bin"},
+	{"aw8697_reserved_337.bin"},
+	{"aw8697_reserved_338.bin"},
+	{"aw8697_reserved_339.bin"},
+	{"aw8697_reserved_340.bin"},
+	{"aw8697_reserved_341.bin"},
+	{"aw8697_reserved_342.bin"},
+	{"aw8697_reserved_343.bin"},
+	{"aw8697_reserved_344.bin"},
+	{"aw8697_reserved_345.bin"},
+	{"aw8697_reserved_346.bin"},
+	{"aw8697_reserved_347.bin"},
+	{"aw8697_reserved_348.bin"},
+	{"aw8697_reserved_349.bin"},
+	{"aw8697_reserved_350.bin"},
+	{"aw8697_reserved_351.bin"},
+	{"aw8697_reserved_352.bin"},
+	{"aw8697_reserved_353.bin"},
+	{"aw8697_reserved_354.bin"},
+	{"aw8697_reserved_355.bin"},
+	{"aw8697_reserved_356.bin"},
+	{"aw8697_reserved_357.bin"},
+	{"aw8697_reserved_358.bin"},
+	{"aw8697_reserved_359.bin"},
+	{"aw8697_reserved_360.bin"},
+	{"aw8697_reserved_361.bin"},
+	{"aw8697_reserved_362.bin"},
+	{"aw8697_reserved_363.bin"},
+	{"aw8697_reserved_364.bin"},
+	{"aw8697_reserved_365.bin"},
+	{"aw8697_reserved_366.bin"},
+	{"aw8697_reserved_367.bin"},
+	{"aw8697_reserved_368.bin"},
+	{"aw8697_reserved_369.bin"},
+	{"aw8697_reserved_370.bin"},
+
+	/* Add for OS14 Start */
+	{"aw8697_Nightsky_RTP_371_162Hz.bin"},
+	{"aw8697_TheStars_RTP_372_162Hz.bin"},
+	{"aw8697_TheSunrise_RTP_373_162Hz.bin"},
+	{"aw8697_TheSunset_RTP_374_162Hz.bin"},
+	{"aw8697_Meditate_RTP_375_162Hz.bin"},
+	{"aw8697_Distant_RTP_376_162Hz.bin"},
+	{"aw8697_Pond_RTP_377_162Hz.bin"},
+	{"aw8697_Moonlotus_RTP_378_162Hz.bin"},
+	{"aw8697_Ripplingwater_RTP_379_162Hz.bin"},
+	{"aw8697_Shimmer_RTP_380_162Hz.bin"},
+	{"aw8697_Batheearth_RTP_381_162Hz.bin"},
+	{"aw8697_Junglemorning_RTP_382_162Hz.bin"},
+	{"aw8697_Silver_RTP_383_162Hz.bin"},
+	{"aw8697_Elegantquiet_RTP_384_162Hz.bin"},
+	{"aw8697_Summerbeach_RTP_385_162Hz.bin"},
+	{"aw8697_Summernight_RTP_386_162Hz.bin"},
+	{"aw8697_Icesnow_RTP_387_162Hz.bin"},
+	{"aw8697_Wintersnow_RTP_388_162Hz.bin"},
+	{"aw8697_Rainforest_RTP_389_162Hz.bin"},
+	{"aw8697_Raineverything_RTP_390_162Hz.bin"},
+	{"aw8697_Staracross_RTP_391_162Hz.bin"},
+	{"aw8697_Fullmoon_RTP_392_162Hz.bin"},
+	{"aw8697_Clouds_RTP_393_162Hz.bin"},
+	{"aw8697_Wonderland_RTP_394_162Hz.bin"},
+	{"aw8697_Still_RTP_395_162Hz.bin"},
+	{"aw8697_Haunting_RTP_396_162Hz.bin"},
+	{"aw8697_Dragonfly_RTP_397_162Hz.bin"},
+	{"aw8697_Dropwater_RTP_398_162Hz.bin"},
+	{"aw8697_Fluctuation_RTP_399_162Hz.bin"},
+	{"aw8697_Blow_RTP_400_162Hz.bin"},
+	{"aw8697_Leaveslight_RTP_401_162Hz.bin"},
+	{"aw8697_Warmsun_RTP_402_162Hz.bin"},
+	{"aw8697_Snowflake_RTP_403_162Hz.bin"},
+	{"aw8697_Crystalclear_RTP_404_162Hz.bin"},
+	{"aw8697_Insects_RTP_405_162Hz.bin"},
+	{"aw8697_Dew_RTP_406_162Hz.bin"},
+	{"aw8697_Shine_RTP_407_162Hz.bin"},
+	{"aw8697_Frost_RTP_408_162Hz.bin"},
+	{"aw8697_Rainsplash_RTP_409_162Hz.bin"},
+	{"aw8697_Raindrop_RTP_410_162Hz.bin"},
+	/* Add for OS14 End */
+
 };
 
 static char aw8697_rtp_name_166Hz[][AW8697_RTP_NAME_MAX] = {
@@ -1295,6 +1389,99 @@ static char aw8697_rtp_name_166Hz[][AW8697_RTP_NAME_MAX] = {
     {"480ms_RTP_319.bin"},
     {"500ms_RTP_320.bin"},
     {"AT500ms_RTP_321.bin"},
+
+        {"aw8697_reserved_322.bin"},
+	{"aw8697_reserved_323.bin"},
+	{"aw8697_reserved_324.bin"},
+	{"aw8697_reserved_325.bin"},
+	{"aw8697_reserved_326.bin"},
+	{"aw8697_reserved_327.bin"},
+	{"aw8697_reserved_328.bin"},
+	{"aw8697_reserved_329.bin"},
+	{"aw8697_reserved_330.bin"},
+	{"aw8697_reserved_331.bin"},
+	{"aw8697_reserved_332.bin"},
+	{"aw8697_reserved_333.bin"},
+	{"aw8697_reserved_334.bin"},
+	{"aw8697_reserved_335.bin"},
+	{"aw8697_reserved_336.bin"},
+	{"aw8697_reserved_337.bin"},
+	{"aw8697_reserved_338.bin"},
+	{"aw8697_reserved_339.bin"},
+	{"aw8697_reserved_340.bin"},
+	{"aw8697_reserved_341.bin"},
+	{"aw8697_reserved_342.bin"},
+	{"aw8697_reserved_343.bin"},
+	{"aw8697_reserved_344.bin"},
+	{"aw8697_reserved_345.bin"},
+	{"aw8697_reserved_346.bin"},
+	{"aw8697_reserved_347.bin"},
+	{"aw8697_reserved_348.bin"},
+	{"aw8697_reserved_349.bin"},
+	{"aw8697_reserved_350.bin"},
+	{"aw8697_reserved_351.bin"},
+	{"aw8697_reserved_352.bin"},
+	{"aw8697_reserved_353.bin"},
+	{"aw8697_reserved_354.bin"},
+	{"aw8697_reserved_355.bin"},
+	{"aw8697_reserved_356.bin"},
+	{"aw8697_reserved_357.bin"},
+	{"aw8697_reserved_358.bin"},
+	{"aw8697_reserved_359.bin"},
+	{"aw8697_reserved_360.bin"},
+	{"aw8697_reserved_361.bin"},
+	{"aw8697_reserved_362.bin"},
+	{"aw8697_reserved_363.bin"},
+	{"aw8697_reserved_364.bin"},
+	{"aw8697_reserved_365.bin"},
+	{"aw8697_reserved_366.bin"},
+	{"aw8697_reserved_367.bin"},
+	{"aw8697_reserved_368.bin"},
+	{"aw8697_reserved_369.bin"},
+	{"aw8697_reserved_370.bin"},
+
+	/* Add for OS14 Start */
+	{"aw8697_Nightsky_RTP_371_166Hz.bin"},
+	{"aw8697_TheStars_RTP_372_166Hz.bin"},
+	{"aw8697_TheSunrise_RTP_373_166Hz.bin"},
+	{"aw8697_TheSunset_RTP_374_166Hz.bin"},
+	{"aw8697_Meditate_RTP_375_166Hz.bin"},
+	{"aw8697_Distant_RTP_376_166Hz.bin"},
+	{"aw8697_Pond_RTP_377_166Hz.bin"},
+	{"aw8697_Moonlotus_RTP_378_166Hz.bin"},
+	{"aw8697_Ripplingwater_RTP_379_166Hz.bin"},
+	{"aw8697_Shimmer_RTP_380_166Hz.bin"},
+	{"aw8697_Batheearth_RTP_381_166Hz.bin"},
+	{"aw8697_Junglemorning_RTP_382_166Hz.bin"},
+	{"aw8697_Silver_RTP_383_166Hz.bin"},
+	{"aw8697_Elegantquiet_RTP_384_166Hz.bin"},
+	{"aw8697_Summerbeach_RTP_385_166Hz.bin"},
+	{"aw8697_Summernight_RTP_386_166Hz.bin"},
+	{"aw8697_Icesnow_RTP_387_166Hz.bin"},
+	{"aw8697_Wintersnow_RTP_388_166Hz.bin"},
+	{"aw8697_Rainforest_RTP_389_166Hz.bin"},
+	{"aw8697_Raineverything_RTP_390_166Hz.bin"},
+	{"aw8697_Staracross_RTP_391_166Hz.bin"},
+	{"aw8697_Fullmoon_RTP_392_166Hz.bin"},
+	{"aw8697_Clouds_RTP_393_166Hz.bin"},
+	{"aw8697_Wonderland_RTP_394_166Hz.bin"},
+	{"aw8697_Still_RTP_395_166Hz.bin"},
+	{"aw8697_Haunting_RTP_396_166Hz.bin"},
+	{"aw8697_Dragonfly_RTP_397_166Hz.bin"},
+	{"aw8697_Dropwater_RTP_398_166Hz.bin"},
+	{"aw8697_Fluctuation_RTP_399_166Hz.bin"},
+	{"aw8697_Blow_RTP_400_166Hz.bin"},
+	{"aw8697_Leaveslight_RTP_401_166Hz.bin"},
+	{"aw8697_Warmsun_RTP_402_166Hz.bin"},
+	{"aw8697_Snowflake_RTP_403_166Hz.bin"},
+	{"aw8697_Crystalclear_RTP_404_166Hz.bin"},
+	{"aw8697_Insects_RTP_405_166Hz.bin"},
+	{"aw8697_Dew_RTP_406_166Hz.bin"},
+	{"aw8697_Shine_RTP_407_166Hz.bin"},
+	{"aw8697_Frost_RTP_408_166Hz.bin"},
+	{"aw8697_Rainsplash_RTP_409_166Hz.bin"},
+	{"aw8697_Raindrop_RTP_410_166Hz.bin"},
+	/* Add for OS14 End */
 
 };
 
@@ -1644,6 +1831,98 @@ static char aw8697_rtp_name_174Hz[][AW8697_RTP_NAME_MAX] = {
     {"500ms_RTP_320.bin"},
     {"AT500ms_RTP_321.bin"},
 
+        {"aw8697_reserved_322.bin"},
+	{"aw8697_reserved_323.bin"},
+	{"aw8697_reserved_324.bin"},
+	{"aw8697_reserved_325.bin"},
+	{"aw8697_reserved_326.bin"},
+	{"aw8697_reserved_327.bin"},
+	{"aw8697_reserved_328.bin"},
+	{"aw8697_reserved_329.bin"},
+	{"aw8697_reserved_330.bin"},
+	{"aw8697_reserved_331.bin"},
+	{"aw8697_reserved_332.bin"},
+	{"aw8697_reserved_333.bin"},
+	{"aw8697_reserved_334.bin"},
+	{"aw8697_reserved_335.bin"},
+	{"aw8697_reserved_336.bin"},
+	{"aw8697_reserved_337.bin"},
+	{"aw8697_reserved_338.bin"},
+	{"aw8697_reserved_339.bin"},
+	{"aw8697_reserved_340.bin"},
+	{"aw8697_reserved_341.bin"},
+	{"aw8697_reserved_342.bin"},
+	{"aw8697_reserved_343.bin"},
+	{"aw8697_reserved_344.bin"},
+	{"aw8697_reserved_345.bin"},
+	{"aw8697_reserved_346.bin"},
+	{"aw8697_reserved_347.bin"},
+	{"aw8697_reserved_348.bin"},
+	{"aw8697_reserved_349.bin"},
+	{"aw8697_reserved_350.bin"},
+	{"aw8697_reserved_351.bin"},
+	{"aw8697_reserved_352.bin"},
+	{"aw8697_reserved_353.bin"},
+	{"aw8697_reserved_354.bin"},
+	{"aw8697_reserved_355.bin"},
+	{"aw8697_reserved_356.bin"},
+	{"aw8697_reserved_357.bin"},
+	{"aw8697_reserved_358.bin"},
+	{"aw8697_reserved_359.bin"},
+	{"aw8697_reserved_360.bin"},
+	{"aw8697_reserved_361.bin"},
+	{"aw8697_reserved_362.bin"},
+	{"aw8697_reserved_363.bin"},
+	{"aw8697_reserved_364.bin"},
+	{"aw8697_reserved_365.bin"},
+	{"aw8697_reserved_366.bin"},
+	{"aw8697_reserved_367.bin"},
+	{"aw8697_reserved_368.bin"},
+	{"aw8697_reserved_369.bin"},
+	{"aw8697_reserved_370.bin"},
+
+	/* Add for OS14 Start */
+	{"aw8697_Nightsky_RTP_371_174Hz.bin"},
+	{"aw8697_TheStars_RTP_372_174Hz.bin"},
+	{"aw8697_TheSunrise_RTP_373_174Hz.bin"},
+	{"aw8697_TheSunset_RTP_374_174Hz.bin"},
+	{"aw8697_Meditate_RTP_375_174Hz.bin"},
+	{"aw8697_Distant_RTP_376_174Hz.bin"},
+	{"aw8697_Pond_RTP_377_174Hz.bin"},
+	{"aw8697_Moonlotus_RTP_378_174Hz.bin"},
+	{"aw8697_Ripplingwater_RTP_379_174Hz.bin"},
+	{"aw8697_Shimmer_RTP_380_174Hz.bin"},
+	{"aw8697_Batheearth_RTP_381_174Hz.bin"},
+	{"aw8697_Junglemorning_RTP_382_174Hz.bin"},
+	{"aw8697_Silver_RTP_383_174Hz.bin"},
+	{"aw8697_Elegantquiet_RTP_384_174Hz.bin"},
+	{"aw8697_Summerbeach_RTP_385_174Hz.bin"},
+	{"aw8697_Summernight_RTP_386_174Hz.bin"},
+	{"aw8697_Icesnow_RTP_387_174Hz.bin"},
+	{"aw8697_Wintersnow_RTP_388_174Hz.bin"},
+	{"aw8697_Rainforest_RTP_389_174Hz.bin"},
+	{"aw8697_Raineverything_RTP_390_174Hz.bin"},
+	{"aw8697_Staracross_RTP_391_174Hz.bin"},
+	{"aw8697_Fullmoon_RTP_392_174Hz.bin"},
+	{"aw8697_Clouds_RTP_393_174Hz.bin"},
+	{"aw8697_Wonderland_RTP_394_174Hz.bin"},
+	{"aw8697_Still_RTP_395_174Hz.bin"},
+	{"aw8697_Haunting_RTP_396_174Hz.bin"},
+	{"aw8697_Dragonfly_RTP_397_174Hz.bin"},
+	{"aw8697_Dropwater_RTP_398_174Hz.bin"},
+	{"aw8697_Fluctuation_RTP_399_174Hz.bin"},
+	{"aw8697_Blow_RTP_400_174Hz.bin"},
+	{"aw8697_Leaveslight_RTP_401_174Hz.bin"},
+	{"aw8697_Warmsun_RTP_402_174Hz.bin"},
+	{"aw8697_Snowflake_RTP_403_174Hz.bin"},
+	{"aw8697_Crystalclear_RTP_404_174Hz.bin"},
+	{"aw8697_Insects_RTP_405_174Hz.bin"},
+	{"aw8697_Dew_RTP_406_174Hz.bin"},
+	{"aw8697_Shine_RTP_407_174Hz.bin"},
+	{"aw8697_Frost_RTP_408_174Hz.bin"},
+	{"aw8697_Rainsplash_RTP_409_174Hz.bin"},
+	{"aw8697_Raindrop_RTP_410_174Hz.bin"},
+	/* Add for OS14 End */
 };
 
 static char aw8697_rtp_name_178Hz[][AW8697_RTP_NAME_MAX] = {
@@ -1992,6 +2271,98 @@ static char aw8697_rtp_name_178Hz[][AW8697_RTP_NAME_MAX] = {
     {"500ms_RTP_320.bin"},
     {"AT500ms_RTP_321.bin"},
 
+        {"aw8697_reserved_322.bin"},
+	{"aw8697_reserved_323.bin"},
+	{"aw8697_reserved_324.bin"},
+	{"aw8697_reserved_325.bin"},
+	{"aw8697_reserved_326.bin"},
+	{"aw8697_reserved_327.bin"},
+	{"aw8697_reserved_328.bin"},
+	{"aw8697_reserved_329.bin"},
+	{"aw8697_reserved_330.bin"},
+	{"aw8697_reserved_331.bin"},
+	{"aw8697_reserved_332.bin"},
+	{"aw8697_reserved_333.bin"},
+	{"aw8697_reserved_334.bin"},
+	{"aw8697_reserved_335.bin"},
+	{"aw8697_reserved_336.bin"},
+	{"aw8697_reserved_337.bin"},
+	{"aw8697_reserved_338.bin"},
+	{"aw8697_reserved_339.bin"},
+	{"aw8697_reserved_340.bin"},
+	{"aw8697_reserved_341.bin"},
+	{"aw8697_reserved_342.bin"},
+	{"aw8697_reserved_343.bin"},
+	{"aw8697_reserved_344.bin"},
+	{"aw8697_reserved_345.bin"},
+	{"aw8697_reserved_346.bin"},
+	{"aw8697_reserved_347.bin"},
+	{"aw8697_reserved_348.bin"},
+	{"aw8697_reserved_349.bin"},
+	{"aw8697_reserved_350.bin"},
+	{"aw8697_reserved_351.bin"},
+	{"aw8697_reserved_352.bin"},
+	{"aw8697_reserved_353.bin"},
+	{"aw8697_reserved_354.bin"},
+	{"aw8697_reserved_355.bin"},
+	{"aw8697_reserved_356.bin"},
+	{"aw8697_reserved_357.bin"},
+	{"aw8697_reserved_358.bin"},
+	{"aw8697_reserved_359.bin"},
+	{"aw8697_reserved_360.bin"},
+	{"aw8697_reserved_361.bin"},
+	{"aw8697_reserved_362.bin"},
+	{"aw8697_reserved_363.bin"},
+	{"aw8697_reserved_364.bin"},
+	{"aw8697_reserved_365.bin"},
+	{"aw8697_reserved_366.bin"},
+	{"aw8697_reserved_367.bin"},
+	{"aw8697_reserved_368.bin"},
+	{"aw8697_reserved_369.bin"},
+	{"aw8697_reserved_370.bin"},
+
+	/* Add for OS14 Start */
+	{"aw8697_Nightsky_RTP_371_178Hz.bin"},
+	{"aw8697_TheStars_RTP_372_178Hz.bin"},
+	{"aw8697_TheSunrise_RTP_373_178Hz.bin"},
+	{"aw8697_TheSunset_RTP_374_178Hz.bin"},
+	{"aw8697_Meditate_RTP_375_178Hz.bin"},
+	{"aw8697_Distant_RTP_376_178Hz.bin"},
+	{"aw8697_Pond_RTP_377_178Hz.bin"},
+	{"aw8697_Moonlotus_RTP_378_178Hz.bin"},
+	{"aw8697_Ripplingwater_RTP_379_178Hz.bin"},
+	{"aw8697_Shimmer_RTP_380_178Hz.bin"},
+	{"aw8697_Batheearth_RTP_381_178Hz.bin"},
+	{"aw8697_Junglemorning_RTP_382_178Hz.bin"},
+	{"aw8697_Silver_RTP_383_178Hz.bin"},
+	{"aw8697_Elegantquiet_RTP_384_178Hz.bin"},
+	{"aw8697_Summerbeach_RTP_385_178Hz.bin"},
+	{"aw8697_Summernight_RTP_386_178Hz.bin"},
+	{"aw8697_Icesnow_RTP_387_178Hz.bin"},
+	{"aw8697_Wintersnow_RTP_388_178Hz.bin"},
+	{"aw8697_Rainforest_RTP_389_178Hz.bin"},
+	{"aw8697_Raineverything_RTP_390_178Hz.bin"},
+	{"aw8697_Staracross_RTP_391_178Hz.bin"},
+	{"aw8697_Fullmoon_RTP_392_178Hz.bin"},
+	{"aw8697_Clouds_RTP_393_178Hz.bin"},
+	{"aw8697_Wonderland_RTP_394_178Hz.bin"},
+	{"aw8697_Still_RTP_395_178Hz.bin"},
+	{"aw8697_Haunting_RTP_396_178Hz.bin"},
+	{"aw8697_Dragonfly_RTP_397_178Hz.bin"},
+	{"aw8697_Dropwater_RTP_398_178Hz.bin"},
+	{"aw8697_Fluctuation_RTP_399_178Hz.bin"},
+	{"aw8697_Blow_RTP_400_178Hz.bin"},
+	{"aw8697_Leaveslight_RTP_401_178Hz.bin"},
+	{"aw8697_Warmsun_RTP_402_178Hz.bin"},
+	{"aw8697_Snowflake_RTP_403_178Hz.bin"},
+	{"aw8697_Crystalclear_RTP_404_178Hz.bin"},
+	{"aw8697_Insects_RTP_405_178Hz.bin"},
+	{"aw8697_Dew_RTP_406_178Hz.bin"},
+	{"aw8697_Shine_RTP_407_178Hz.bin"},
+	{"aw8697_Frost_RTP_408_178Hz.bin"},
+	{"aw8697_Rainsplash_RTP_409_178Hz.bin"},
+	{"aw8697_Raindrop_RTP_410_178Hz.bin"},
+	/* Add for OS14 End */
 };
 
 #ifndef KERNEL_VERSION_510
@@ -2565,6 +2936,99 @@ static char aw8697_rtp_name[][AW8697_RTP_NAME_MAX] = {
     {"480ms_RTP_319.bin"},
     {"500ms_RTP_320.bin"},
     {"AT500ms_RTP_321.bin"},
+
+        {"aw8697_reserved_322.bin"},
+	{"aw8697_reserved_323.bin"},
+	{"aw8697_reserved_324.bin"},
+	{"aw8697_reserved_325.bin"},
+	{"aw8697_reserved_326.bin"},
+	{"aw8697_reserved_327.bin"},
+	{"aw8697_reserved_328.bin"},
+	{"aw8697_reserved_329.bin"},
+	{"aw8697_reserved_330.bin"},
+	{"aw8697_reserved_331.bin"},
+	{"aw8697_reserved_332.bin"},
+	{"aw8697_reserved_333.bin"},
+	{"aw8697_reserved_334.bin"},
+	{"aw8697_reserved_335.bin"},
+	{"aw8697_reserved_336.bin"},
+	{"aw8697_reserved_337.bin"},
+	{"aw8697_reserved_338.bin"},
+	{"aw8697_reserved_339.bin"},
+	{"aw8697_reserved_340.bin"},
+	{"aw8697_reserved_341.bin"},
+	{"aw8697_reserved_342.bin"},
+	{"aw8697_reserved_343.bin"},
+	{"aw8697_reserved_344.bin"},
+	{"aw8697_reserved_345.bin"},
+	{"aw8697_reserved_346.bin"},
+	{"aw8697_reserved_347.bin"},
+	{"aw8697_reserved_348.bin"},
+	{"aw8697_reserved_349.bin"},
+	{"aw8697_reserved_350.bin"},
+	{"aw8697_reserved_351.bin"},
+	{"aw8697_reserved_352.bin"},
+	{"aw8697_reserved_353.bin"},
+	{"aw8697_reserved_354.bin"},
+	{"aw8697_reserved_355.bin"},
+	{"aw8697_reserved_356.bin"},
+	{"aw8697_reserved_357.bin"},
+	{"aw8697_reserved_358.bin"},
+	{"aw8697_reserved_359.bin"},
+	{"aw8697_reserved_360.bin"},
+	{"aw8697_reserved_361.bin"},
+	{"aw8697_reserved_362.bin"},
+	{"aw8697_reserved_363.bin"},
+	{"aw8697_reserved_364.bin"},
+	{"aw8697_reserved_365.bin"},
+	{"aw8697_reserved_366.bin"},
+	{"aw8697_reserved_367.bin"},
+	{"aw8697_reserved_368.bin"},
+	{"aw8697_reserved_369.bin"},
+	{"aw8697_reserved_370.bin"},
+
+	/* Add for OS14 Start */
+	{"aw8697_Nightsky_RTP_371.bin"},
+	{"aw8697_TheStars_RTP_372.bin"},
+	{"aw8697_TheSunrise_RTP_373.bin"},
+	{"aw8697_TheSunset_RTP_374.bin"},
+	{"aw8697_Meditate_RTP_375.bin"},
+	{"aw8697_Distant_RTP_376.bin"},
+	{"aw8697_Pond_RTP_377.bin"},
+	{"aw8697_Moonlotus_RTP_378.bin"},
+	{"aw8697_Ripplingwater_RTP_379.bin"},
+	{"aw8697_Shimmer_RTP_380.bin"},
+	{"aw8697_Batheearth_RTP_381.bin"},
+	{"aw8697_Junglemorning_RTP_382.bin"},
+	{"aw8697_Silver_RTP_383.bin"},
+	{"aw8697_Elegantquiet_RTP_384.bin"},
+	{"aw8697_Summerbeach_RTP_385.bin"},
+	{"aw8697_Summernight_RTP_386.bin"},
+	{"aw8697_Icesnow_RTP_387.bin"},
+	{"aw8697_Wintersnow_RTP_388.bin"},
+	{"aw8697_Rainforest_RTP_389.bin"},
+	{"aw8697_Raineverything_RTP_390.bin"},
+	{"aw8697_Staracross_RTP_391.bin"},
+	{"aw8697_Fullmoon_RTP_392.bin"},
+	{"aw8697_Clouds_RTP_393.bin"},
+	{"aw8697_Wonderland_RTP_394.bin"},
+	{"aw8697_Still_RTP_395.bin"},
+	{"aw8697_Haunting_RTP_396.bin"},
+	{"aw8697_Dragonfly_RTP_397.bin"},
+	{"aw8697_Dropwater_RTP_398.bin"},
+	{"aw8697_Fluctuation_RTP_399.bin"},
+	{"aw8697_Blow_RTP_400.bin"},
+	{"aw8697_Leaveslight_RTP_401.bin"},
+	{"aw8697_Warmsun_RTP_402.bin"},
+	{"aw8697_Snowflake_RTP_403.bin"},
+	{"aw8697_Crystalclear_RTP_404.bin"},
+	{"aw8697_Insects_RTP_405.bin"},
+	{"aw8697_Dew_RTP_406.bin"},
+	{"aw8697_Shine_RTP_407.bin"},
+	{"aw8697_Frost_RTP_408.bin"},
+	{"aw8697_Rainsplash_RTP_409.bin"},
+	{"aw8697_Raindrop_RTP_410.bin"},
+	/* Add for OS14 End */
 };
 #ifndef KERNEL_VERSION_510
 #ifdef OPLUS_FEATURE_CHG_BASIC
@@ -5566,6 +6030,197 @@ static void aw8697_rtp_work_routine(struct work_struct *work)
     aw8697->rtp_routine_on = 0;
 }
 
+#define OPLUS_162HZ_F0 1630
+#define OPLUS_166HZ_F0 1670
+#define OPLUS_170HZ_F0 1710
+#define OPLUS_174HZ_F0 1750
+#define OPLUS_178HZ_F0 1780
+
+#define SG_INPUT_DOWN_HIGH  302
+#define SG_INPUT_UP_HIGH    303
+#define SG_INPUT_DOWN_LOW   304
+#define SG_INPUT_UP_LOW     305
+#define INPUT_HIGH          112
+#define INPUT_MEDI          111
+#define INUTP_LOW           110
+
+static void aw8697_rtp_key_work_routine(struct work_struct *work)
+{
+	struct aw8697 *aw8697 = container_of(work, struct aw8697, rtp_key_work);
+	uint8_t *aw8697_rtp_key_data = NULL;
+	uint32_t aw8697_rtp_key_data_len = 0;
+
+	aw8697->rtp_init = 0;
+	mutex_lock(&aw8697->rtp_lock);
+	switch(aw8697->rtp_file_num) {
+	case SG_INPUT_DOWN_HIGH:
+		if (aw8697->f0 <= OPLUS_162HZ_F0) {
+			aw8697_rtp_key_data = aw8697_rtp_302_162Hz;
+			aw8697_rtp_key_data_len = sizeof(aw8697_rtp_302_162Hz);
+		} else if (aw8697->f0 <= OPLUS_166HZ_F0) {
+			aw8697_rtp_key_data = aw8697_rtp_302_166Hz;
+			aw8697_rtp_key_data_len = sizeof(aw8697_rtp_302_166Hz);
+		} else if (aw8697->f0 <= OPLUS_170HZ_F0) {
+			aw8697_rtp_key_data = aw8697_rtp_302_170Hz;
+			aw8697_rtp_key_data_len = sizeof(aw8697_rtp_302_170Hz);
+		} else if (aw8697->f0 <= OPLUS_174HZ_F0) {
+			aw8697_rtp_key_data = aw8697_rtp_302_174Hz;
+			aw8697_rtp_key_data_len = sizeof(aw8697_rtp_302_174Hz);
+		} else {
+			aw8697_rtp_key_data = aw8697_rtp_302_178Hz;
+			aw8697_rtp_key_data_len = sizeof(aw8697_rtp_302_178Hz);
+		}
+		break;
+	case SG_INPUT_UP_HIGH:
+		if (aw8697->f0 <= OPLUS_162HZ_F0) {
+			aw8697_rtp_key_data = aw8697_rtp_303_162Hz;
+			aw8697_rtp_key_data_len = sizeof(aw8697_rtp_303_162Hz);
+		} else if (aw8697->f0 <= OPLUS_166HZ_F0) {
+			aw8697_rtp_key_data = aw8697_rtp_303_166Hz;
+			aw8697_rtp_key_data_len = sizeof(aw8697_rtp_303_166Hz);
+		} else if (aw8697->f0 <= OPLUS_170HZ_F0) {
+			aw8697_rtp_key_data = aw8697_rtp_303_170Hz;
+			aw8697_rtp_key_data_len = sizeof(aw8697_rtp_303_170Hz);
+		} else if (aw8697->f0 <= OPLUS_174HZ_F0) {
+			aw8697_rtp_key_data = aw8697_rtp_303_174Hz;
+			aw8697_rtp_key_data_len = sizeof(aw8697_rtp_303_174Hz);
+		} else {
+			aw8697_rtp_key_data = aw8697_rtp_303_178Hz;
+			aw8697_rtp_key_data_len = sizeof(aw8697_rtp_303_178Hz);
+		}
+		break;
+	case SG_INPUT_DOWN_LOW:
+		if (aw8697->f0 <= OPLUS_162HZ_F0) {
+			aw8697_rtp_key_data = aw8697_rtp_304_162Hz;
+			aw8697_rtp_key_data_len = sizeof(aw8697_rtp_304_162Hz);
+		} else if (aw8697->f0 <= OPLUS_166HZ_F0) {
+			aw8697_rtp_key_data = aw8697_rtp_304_166Hz;
+			aw8697_rtp_key_data_len = sizeof(aw8697_rtp_304_166Hz);
+		} else if (aw8697->f0 <= OPLUS_170HZ_F0) {
+			aw8697_rtp_key_data = aw8697_rtp_304_170Hz;
+			aw8697_rtp_key_data_len = sizeof(aw8697_rtp_304_170Hz);
+		} else if (aw8697->f0 <= OPLUS_174HZ_F0) {
+			aw8697_rtp_key_data = aw8697_rtp_304_174Hz;
+			aw8697_rtp_key_data_len = sizeof(aw8697_rtp_304_174Hz);
+		} else {
+			aw8697_rtp_key_data = aw8697_rtp_304_178Hz;
+			aw8697_rtp_key_data_len = sizeof(aw8697_rtp_304_178Hz);
+		}
+		break;
+	case SG_INPUT_UP_LOW:
+		if (aw8697->f0 <= OPLUS_162HZ_F0) {
+			aw8697_rtp_key_data = aw8697_rtp_305_162Hz;
+			aw8697_rtp_key_data_len = sizeof(aw8697_rtp_305_162Hz);
+		} else if (aw8697->f0 <= OPLUS_166HZ_F0) {
+			aw8697_rtp_key_data = aw8697_rtp_305_166Hz;
+			aw8697_rtp_key_data_len = sizeof(aw8697_rtp_305_166Hz);
+		} else if (aw8697->f0 <= OPLUS_170HZ_F0) {
+			aw8697_rtp_key_data = aw8697_rtp_305_170Hz;
+			aw8697_rtp_key_data_len = sizeof(aw8697_rtp_305_170Hz);
+		} else if (aw8697->f0 <= OPLUS_174HZ_F0) {
+			aw8697_rtp_key_data = aw8697_rtp_305_174Hz;
+			aw8697_rtp_key_data_len = sizeof(aw8697_rtp_305_174Hz);
+		} else {
+			aw8697_rtp_key_data = aw8697_rtp_305_178Hz;
+			aw8697_rtp_key_data_len = sizeof(aw8697_rtp_305_178Hz);
+		}
+		break;
+	case INUTP_LOW:
+		if (aw8697->f0 <= OPLUS_162HZ_F0) {
+			aw8697_rtp_key_data = aw8697_rtp_110_162Hz;
+			aw8697_rtp_key_data_len = sizeof(aw8697_rtp_110_162Hz);
+		} else if (aw8697->f0 <= OPLUS_166HZ_F0) {
+			aw8697_rtp_key_data = aw8697_rtp_110_166Hz;
+			aw8697_rtp_key_data_len = sizeof(aw8697_rtp_110_166Hz);
+		} else if (aw8697->f0 <= OPLUS_170HZ_F0) {
+			aw8697_rtp_key_data = aw8697_rtp_110_170Hz;
+			aw8697_rtp_key_data_len = sizeof(aw8697_rtp_110_170Hz);
+		} else if (aw8697->f0 <= OPLUS_174HZ_F0) {
+			aw8697_rtp_key_data = aw8697_rtp_110_174Hz;
+			aw8697_rtp_key_data_len = sizeof(aw8697_rtp_110_174Hz);
+		} else {
+			aw8697_rtp_key_data = aw8697_rtp_110_178Hz;
+			aw8697_rtp_key_data_len = sizeof(aw8697_rtp_110_178Hz);
+		}
+		break;
+	case INPUT_MEDI:
+		if (aw8697->f0 <= OPLUS_162HZ_F0) {
+			aw8697_rtp_key_data = aw8697_rtp_111_162Hz;
+			aw8697_rtp_key_data_len = sizeof(aw8697_rtp_111_162Hz);
+		} else if (aw8697->f0 <= OPLUS_166HZ_F0) {
+			aw8697_rtp_key_data = aw8697_rtp_111_166Hz;
+			aw8697_rtp_key_data_len = sizeof(aw8697_rtp_111_166Hz);
+		} else if (aw8697->f0 <= OPLUS_170HZ_F0) {
+			aw8697_rtp_key_data = aw8697_rtp_111_170Hz;
+			aw8697_rtp_key_data_len = sizeof(aw8697_rtp_111_170Hz);
+		} else if (aw8697->f0 <= OPLUS_174HZ_F0) {
+			aw8697_rtp_key_data = aw8697_rtp_111_174Hz;
+			aw8697_rtp_key_data_len = sizeof(aw8697_rtp_111_174Hz);
+		} else {
+			aw8697_rtp_key_data = aw8697_rtp_111_178Hz;
+			aw8697_rtp_key_data_len = sizeof(aw8697_rtp_111_178Hz);
+		}
+		break;
+	case INPUT_HIGH:
+		if (aw8697->f0 <= OPLUS_162HZ_F0) {
+			aw8697_rtp_key_data = aw8697_rtp_112_162Hz;
+			aw8697_rtp_key_data_len = sizeof(aw8697_rtp_112_162Hz);
+		} else if (aw8697->f0 <= OPLUS_166HZ_F0) {
+			aw8697_rtp_key_data = aw8697_rtp_112_166Hz;
+			aw8697_rtp_key_data_len = sizeof(aw8697_rtp_112_166Hz);
+		} else if (aw8697->f0 <= OPLUS_170HZ_F0) {
+			aw8697_rtp_key_data = aw8697_rtp_112_170Hz;
+			aw8697_rtp_key_data_len = sizeof(aw8697_rtp_112_170Hz);
+		} else if (aw8697->f0 <= OPLUS_174HZ_F0) {
+			aw8697_rtp_key_data = aw8697_rtp_112_174Hz;
+			aw8697_rtp_key_data_len = sizeof(aw8697_rtp_112_174Hz);
+		} else {
+			aw8697_rtp_key_data = aw8697_rtp_112_178Hz;
+			aw8697_rtp_key_data_len = sizeof(aw8697_rtp_112_178Hz);
+		}
+		break;
+	default:
+		goto undef_rtp;
+		break;
+	}
+#ifndef OPLUS_FEATURE_CHG_BASIC
+	kfree(aw8697_rtp);
+	aw8697_rtp = kzalloc(aw8697_rtp_key_data_len + sizeof(int), GFP_KERNEL);
+	if (!aw8697_rtp) {
+		mutex_unlock(&aw8697->rtp_lock);//vincent
+		pr_err("%s: error allocating memory\n", __func__);
+		return;
+	}
+#else
+	aw8697_container_init(aw8697_rtp_key_data_len + sizeof(int));
+	if (!aw8697_rtp) {
+		mutex_unlock(&aw8697->rtp_lock);
+		pr_err("%s: error allocating memory\n", __func__);
+		return;
+	}
+#endif
+	aw8697_rtp->len = aw8697_rtp_key_data_len;
+	memcpy(aw8697_rtp->data, aw8697_rtp_key_data, aw8697_rtp_key_data_len);
+	mutex_unlock(&aw8697->rtp_lock);
+	aw8697->rtp_init = 1;
+	mutex_lock(&aw8697->lock);
+	/* set clock to stand */
+	aw8697_set_clock(aw8697, AW8697_HAPTIC_CLOCK_CALI_OSC_STANDARD);
+	/* gain */
+	aw8697_haptic_ram_vbat_comp(aw8697, false);
+	/* rtp mode config */
+	aw8697_haptic_play_mode(aw8697, AW8697_HAPTIC_RTP_MODE);
+	aw8697_haptic_rtp_init(aw8697);
+	mutex_unlock(&aw8697->lock);
+	aw8697_op_clean_status(aw8697);
+	pr_info("%s: rtp play done\n", __func__);
+	return;
+
+undef_rtp:
+	mutex_unlock(&aw8697->rtp_lock);
+	return;
+}
+
 static void aw8697_rtp_single_cycle_routine(struct work_struct *work)
 {
     struct aw8697 *aw8697 = container_of(work, struct aw8697, rtp_single_cycle_work);
@@ -6472,7 +7127,7 @@ static int aw8697_haptic_f0_calibration(struct aw8697 *aw8697)
         pr_err("%s f0_cali_lra=%d\n", __func__, f0_cali_lra);
 
         /* get cali step complement code*/
-        if(f0_cali_lra < 0) {
+        if(f0_cali_step < 0) {
             f0_cali_lra += 0x40;
         }
         pr_err("%s reg f0_cali_lra=%d\n", __func__, f0_cali_lra);
@@ -7790,6 +8445,7 @@ static ssize_t aw8697_rtp_store(struct device *dev, struct device_attribute *att
     if (((val >=  RINGTONES_START_INDEX && val <= RINGTONES_END_INDEX)
         || (val >=  NEW_RING_START && val <= NEW_RING_END)
 		|| (val >=  OS12_NEW_RING_START && val <= OS12_NEW_RING_END)
+                || (val >=  OS14_NEW_RING_START && val <= OS14_NEW_RING_END)
         || (val >=  OPLUS_RING_START && val <= OPLUS_RING_END)
         || val == RINGTONES_SIMPLE_INDEX
         || val == RINGTONES_PURE_INDEX
@@ -7828,7 +8484,11 @@ static ssize_t aw8697_rtp_store(struct device *dev, struct device_attribute *att
         aw8697->rtp_file_num = val;
         if(val) {
             //schedule_work(&aw8697->rtp_work);
-            queue_delayed_work(system_unbound_wq, &aw8697->rtp_work, msecs_to_jiffies(audio_delay));
+            if (aw8697->device_id == 815 &&
+                ((val >= 302 && val <= 305) || (val >= 110 && val <= 112)))
+                queue_work(system_unbound_wq, &aw8697->rtp_key_work);
+            else
+                queue_delayed_work(system_unbound_wq, &aw8697->rtp_work, msecs_to_jiffies(audio_delay));
         }
     } else {
         pr_err("%s: rtp_file_num 0x%02x over max value \n", __func__, aw8697->rtp_file_num);
@@ -8531,7 +9191,7 @@ static ssize_t aw8697_osc_cali_show(struct device *dev, struct device_attribute 
     ssize_t len = 0;
 
     printk("aw8697_osc_cali_show: 2018_microsecond:%ld \n",aw8697->microsecond);
-    len += snprintf(buf+len, PAGE_SIZE-len, "%ld\n", aw8697->microsecond);
+    len += snprintf(buf+len, PAGE_SIZE-len, "%lu\n", aw8697->microsecond);
 
     return len;
 }
@@ -9322,6 +9982,7 @@ static int aw8697_vibrator_init(struct aw8697 *aw8697)
     INIT_WORK(&aw8697->vibrator_work, aw8697_vibrator_work_routine);
 
     INIT_DELAYED_WORK(&aw8697->rtp_work, aw8697_rtp_work_routine);
+    INIT_WORK(&aw8697->rtp_key_work, aw8697_rtp_key_work_routine);
 
     INIT_WORK(&aw8697->rtp_single_cycle_work, aw8697_rtp_single_cycle_routine);
     INIT_WORK(&aw8697->rtp_regroup_work, aw8697_rtp_regroup_routine);

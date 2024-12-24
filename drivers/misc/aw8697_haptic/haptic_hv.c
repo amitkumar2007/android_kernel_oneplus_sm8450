@@ -43,6 +43,10 @@
 
 #include "haptic_hv.h"
 #include "haptic_hv_reg.h"
+#include "haptic_hv_rtp_key_data.h"
+#ifdef CONFIG_HAPTIC_FEEDBACK_MODULE
+#include "haptic_feedback.h"
+#endif
 
 #define HAPTIC_HV_DRIVER_VERSION	"v0.0.0.11"
 static uint8_t AW86927_HAPTIC_HIGH_LEVEL_REG_VAL = 0x5E; /* max boost 9.408V */
@@ -685,6 +689,220 @@ static char aw_rtp_name_162Hz[][AW_RTP_NAME_MAX] = {
 	{"aw8697_reserved_198.bin"},
 	{"aw8697_reserved_199.bin"},
 	{"aw8697_reserved_200.bin"},
+
+        {"aw8697_reserved_201.bin"},
+	{"aw8697_reserved_202.bin"},
+	{"aw8697_reserved_203.bin"},
+	{"aw8697_reserved_204.bin"},
+	{"aw8697_reserved_205.bin"},
+	{"aw8697_reserved_206.bin"},
+	{"aw8697_reserved_207.bin"},
+	{"aw8697_reserved_208.bin"},
+	{"aw8697_reserved_209.bin"},
+	{"aw8697_reserved_210.bin"},
+	{"aw8697_reserved_211.bin"},
+	{"aw8697_reserved_212.bin"},
+	{"aw8697_reserved_213.bin"},
+	{"aw8697_reserved_214.bin"},
+	{"aw8697_reserved_215.bin"},
+	{"aw8697_reserved_216.bin"},
+	{"aw8697_reserved_217.bin"},
+	{"aw8697_reserved_218.bin"},
+	{"aw8697_reserved_219.bin"},
+	{"aw8697_reserved_220.bin"},
+	{"aw8697_reserved_221.bin"},
+	{"aw8697_reserved_222.bin"},
+	{"aw8697_reserved_223.bin"},
+	{"aw8697_reserved_224.bin"},
+	{"aw8697_reserved_225.bin"},
+	{"aw8697_reserved_226.bin"},
+	{"aw8697_reserved_227.bin"},
+	{"aw8697_reserved_228.bin"},
+	{"aw8697_reserved_229.bin"},
+	{"aw8697_reserved_230.bin"},
+	{"aw8697_reserved_231.bin"},
+	{"aw8697_reserved_232.bin"},
+	{"aw8697_reserved_233.bin"},
+	{"aw8697_reserved_234.bin"},
+	{"aw8697_reserved_235.bin"},
+	{"aw8697_reserved_236.bin"},
+	{"aw8697_reserved_237.bin"},
+	{"aw8697_reserved_238.bin"},
+	{"aw8697_reserved_239.bin"},
+	{"aw8697_reserved_240.bin"},
+	{"aw8697_reserved_241.bin"},
+	{"aw8697_reserved_242.bin"},
+	{"aw8697_reserved_243.bin"},
+	{"aw8697_reserved_244.bin"},
+	{"aw8697_reserved_245.bin"},
+	{"aw8697_reserved_246.bin"},
+	{"aw8697_reserved_247.bin"},
+	{"aw8697_reserved_248.bin"},
+	{"aw8697_reserved_249.bin"},
+	{"aw8697_reserved_250.bin"},
+	{"aw8697_reserved_251.bin"},
+	{"aw8697_reserved_252.bin"},
+	{"aw8697_reserved_253.bin"},
+	{"aw8697_reserved_254.bin"},
+	{"aw8697_reserved_255.bin"},
+	{"aw8697_reserved_256.bin"},
+	{"aw8697_reserved_257.bin"},
+	{"aw8697_reserved_258.bin"},
+	{"aw8697_reserved_259.bin"},
+	{"aw8697_reserved_260.bin"},
+	{"aw8697_reserved_261.bin"},
+	{"aw8697_reserved_262.bin"},
+	{"aw8697_reserved_263.bin"},
+	{"aw8697_reserved_264.bin"},
+	{"aw8697_reserved_265.bin"},
+	{"aw8697_reserved_266.bin"},
+	{"aw8697_reserved_267.bin"},
+	{"aw8697_reserved_268.bin"},
+	{"aw8697_reserved_269.bin"},
+	{"aw8697_reserved_270.bin"},
+	{"aw8697_reserved_271.bin"},
+	{"aw8697_reserved_272.bin"},
+	{"aw8697_reserved_273.bin"},
+	{"aw8697_reserved_274.bin"},
+	{"aw8697_reserved_275.bin"},
+	{"aw8697_reserved_276.bin"},
+	{"aw8697_reserved_277.bin"},
+	{"aw8697_reserved_278.bin"},
+	{"aw8697_reserved_279.bin"},
+	{"aw8697_reserved_280.bin"},
+	{"aw8697_reserved_281.bin"},
+	{"aw8697_reserved_282.bin"},
+	{"aw8697_reserved_283.bin"},
+	{"aw8697_reserved_284.bin"},
+	{"aw8697_reserved_285.bin"},
+	{"aw8697_reserved_286.bin"},
+	{"aw8697_reserved_287.bin"},
+	{"aw8697_reserved_288.bin"},
+	{"aw8697_reserved_289.bin"},
+	{"aw8697_reserved_290.bin"},
+	{"aw8697_reserved_291.bin"},
+	{"aw8697_reserved_292.bin"},
+	{"aw8697_reserved_293.bin"},
+	{"aw8697_reserved_294.bin"},
+	{"aw8697_reserved_295.bin"},
+	{"aw8697_reserved_296.bin"},
+	{"aw8697_reserved_297.bin"},
+	{"aw8697_reserved_298.bin"},
+	{"aw8697_reserved_299.bin"},
+	{"aw8697_reserved_300.bin"},
+	{"aw8697_reserved_301.bin"},
+	{"aw8697_reserved_302.bin"},
+	{"aw8697_reserved_303.bin"},
+	{"aw8697_reserved_304.bin"},
+	{"aw8697_reserved_305.bin"},
+	{"aw8697_reserved_306.bin"},
+	{"aw8697_reserved_307.bin"},
+	{"aw8697_reserved_308.bin"},
+	{"aw8697_reserved_309.bin"},
+	{"aw8697_reserved_310.bin"},
+	{"aw8697_reserved_311.bin"},
+	{"aw8697_reserved_312.bin"},
+	{"aw8697_reserved_313.bin"},
+	{"aw8697_reserved_314.bin"},
+	{"aw8697_reserved_315.bin"},
+	{"aw8697_reserved_316.bin"},
+	{"aw8697_reserved_317.bin"},
+	{"aw8697_reserved_318.bin"},
+	{"aw8697_reserved_319.bin"},
+	{"aw8697_reserved_320.bin"},
+	{"aw8697_reserved_321.bin"},
+	{"aw8697_reserved_322.bin"},
+	{"aw8697_reserved_323.bin"},
+	{"aw8697_reserved_324.bin"},
+	{"aw8697_reserved_325.bin"},
+	{"aw8697_reserved_326.bin"},
+	{"aw8697_reserved_327.bin"},
+	{"aw8697_reserved_328.bin"},
+	{"aw8697_reserved_329.bin"},
+	{"aw8697_reserved_330.bin"},
+	{"aw8697_reserved_331.bin"},
+	{"aw8697_reserved_332.bin"},
+	{"aw8697_reserved_333.bin"},
+	{"aw8697_reserved_334.bin"},
+	{"aw8697_reserved_335.bin"},
+	{"aw8697_reserved_336.bin"},
+	{"aw8697_reserved_337.bin"},
+	{"aw8697_reserved_338.bin"},
+	{"aw8697_reserved_339.bin"},
+	{"aw8697_reserved_340.bin"},
+	{"aw8697_reserved_341.bin"},
+	{"aw8697_reserved_342.bin"},
+	{"aw8697_reserved_343.bin"},
+	{"aw8697_reserved_344.bin"},
+	{"aw8697_reserved_345.bin"},
+	{"aw8697_reserved_346.bin"},
+	{"aw8697_reserved_347.bin"},
+	{"aw8697_reserved_348.bin"},
+	{"aw8697_reserved_349.bin"},
+	{"aw8697_reserved_350.bin"},
+	{"aw8697_reserved_351.bin"},
+	{"aw8697_reserved_352.bin"},
+	{"aw8697_reserved_353.bin"},
+	{"aw8697_reserved_354.bin"},
+	{"aw8697_reserved_355.bin"},
+	{"aw8697_reserved_356.bin"},
+	{"aw8697_reserved_357.bin"},
+	{"aw8697_reserved_358.bin"},
+	{"aw8697_reserved_359.bin"},
+	{"aw8697_reserved_360.bin"},
+	{"aw8697_reserved_361.bin"},
+	{"aw8697_reserved_362.bin"},
+	{"aw8697_reserved_363.bin"},
+	{"aw8697_reserved_364.bin"},
+	{"aw8697_reserved_365.bin"},
+	{"aw8697_reserved_366.bin"},
+	{"aw8697_reserved_367.bin"},
+	{"aw8697_reserved_368.bin"},
+	{"aw8697_reserved_369.bin"},
+	{"aw8697_reserved_370.bin"},
+
+	/* Add for OS14 Start */
+	{"aw8697_Nightsky_RTP_371_162Hz.bin"},
+	{"aw8697_TheStars_RTP_372_162Hz.bin"},
+	{"aw8697_TheSunrise_RTP_373_162Hz.bin"},
+	{"aw8697_TheSunset_RTP_374_162Hz.bin"},
+	{"aw8697_Meditate_RTP_375_162Hz.bin"},
+	{"aw8697_Distant_RTP_376_162Hz.bin"},
+	{"aw8697_Pond_RTP_377_162Hz.bin"},
+	{"aw8697_Moonlotus_RTP_378_162Hz.bin"},
+	{"aw8697_Ripplingwater_RTP_379_162Hz.bin"},
+	{"aw8697_Shimmer_RTP_380_162Hz.bin"},
+	{"aw8697_Batheearth_RTP_381_162Hz.bin"},
+	{"aw8697_Junglemorning_RTP_382_162Hz.bin"},
+	{"aw8697_Silver_RTP_383_162Hz.bin"},
+	{"aw8697_Elegantquiet_RTP_384_162Hz.bin"},
+	{"aw8697_Summerbeach_RTP_385_162Hz.bin"},
+	{"aw8697_Summernight_RTP_386_162Hz.bin"},
+	{"aw8697_Icesnow_RTP_387_162Hz.bin"},
+	{"aw8697_Wintersnow_RTP_388_162Hz.bin"},
+	{"aw8697_Rainforest_RTP_389_162Hz.bin"},
+	{"aw8697_Raineverything_RTP_390_162Hz.bin"},
+	{"aw8697_Staracross_RTP_391_162Hz.bin"},
+	{"aw8697_Fullmoon_RTP_392_162Hz.bin"},
+	{"aw8697_Clouds_RTP_393_162Hz.bin"},
+	{"aw8697_Wonderland_RTP_394_162Hz.bin"},
+	{"aw8697_Still_RTP_395_162Hz.bin"},
+	{"aw8697_Haunting_RTP_396_162Hz.bin"},
+	{"aw8697_Dragonfly_RTP_397_162Hz.bin"},
+	{"aw8697_Dropwater_RTP_398_162Hz.bin"},
+	{"aw8697_Fluctuation_RTP_399_162Hz.bin"},
+	{"aw8697_Blow_RTP_400_162Hz.bin"},
+	{"aw8697_Leaveslight_RTP_401_162Hz.bin"},
+	{"aw8697_Warmsun_RTP_402_162Hz.bin"},
+	{"aw8697_Snowflake_RTP_403_162Hz.bin"},
+	{"aw8697_Crystalclear_RTP_404_162Hz.bin"},
+	{"aw8697_Insects_RTP_405_162Hz.bin"},
+	{"aw8697_Dew_RTP_406_162Hz.bin"},
+	{"aw8697_Shine_RTP_407_162Hz.bin"},
+	{"aw8697_Frost_RTP_408_162Hz.bin"},
+	{"aw8697_Rainsplash_RTP_409_162Hz.bin"},
+	{"aw8697_Raindrop_RTP_410_162Hz.bin"},
+	/* Add for OS14 End */
 };
 
 static char aw_rtp_name_166Hz[][AW_RTP_NAME_MAX] = {
@@ -904,6 +1122,220 @@ static char aw_rtp_name_166Hz[][AW_RTP_NAME_MAX] = {
 	{"aw8697_reserved_198.bin"},
 	{"aw8697_reserved_199.bin"},
 	{"aw8697_reserved_200.bin"},
+
+        {"aw8697_reserved_201.bin"},
+	{"aw8697_reserved_202.bin"},
+	{"aw8697_reserved_203.bin"},
+	{"aw8697_reserved_204.bin"},
+	{"aw8697_reserved_205.bin"},
+	{"aw8697_reserved_206.bin"},
+	{"aw8697_reserved_207.bin"},
+	{"aw8697_reserved_208.bin"},
+	{"aw8697_reserved_209.bin"},
+	{"aw8697_reserved_210.bin"},
+	{"aw8697_reserved_211.bin"},
+	{"aw8697_reserved_212.bin"},
+	{"aw8697_reserved_213.bin"},
+	{"aw8697_reserved_214.bin"},
+	{"aw8697_reserved_215.bin"},
+	{"aw8697_reserved_216.bin"},
+	{"aw8697_reserved_217.bin"},
+	{"aw8697_reserved_218.bin"},
+	{"aw8697_reserved_219.bin"},
+	{"aw8697_reserved_220.bin"},
+	{"aw8697_reserved_221.bin"},
+	{"aw8697_reserved_222.bin"},
+	{"aw8697_reserved_223.bin"},
+	{"aw8697_reserved_224.bin"},
+	{"aw8697_reserved_225.bin"},
+	{"aw8697_reserved_226.bin"},
+	{"aw8697_reserved_227.bin"},
+	{"aw8697_reserved_228.bin"},
+	{"aw8697_reserved_229.bin"},
+	{"aw8697_reserved_230.bin"},
+	{"aw8697_reserved_231.bin"},
+	{"aw8697_reserved_232.bin"},
+	{"aw8697_reserved_233.bin"},
+	{"aw8697_reserved_234.bin"},
+	{"aw8697_reserved_235.bin"},
+	{"aw8697_reserved_236.bin"},
+	{"aw8697_reserved_237.bin"},
+	{"aw8697_reserved_238.bin"},
+	{"aw8697_reserved_239.bin"},
+	{"aw8697_reserved_240.bin"},
+	{"aw8697_reserved_241.bin"},
+	{"aw8697_reserved_242.bin"},
+	{"aw8697_reserved_243.bin"},
+	{"aw8697_reserved_244.bin"},
+	{"aw8697_reserved_245.bin"},
+	{"aw8697_reserved_246.bin"},
+	{"aw8697_reserved_247.bin"},
+	{"aw8697_reserved_248.bin"},
+	{"aw8697_reserved_249.bin"},
+	{"aw8697_reserved_250.bin"},
+	{"aw8697_reserved_251.bin"},
+	{"aw8697_reserved_252.bin"},
+	{"aw8697_reserved_253.bin"},
+	{"aw8697_reserved_254.bin"},
+	{"aw8697_reserved_255.bin"},
+	{"aw8697_reserved_256.bin"},
+	{"aw8697_reserved_257.bin"},
+	{"aw8697_reserved_258.bin"},
+	{"aw8697_reserved_259.bin"},
+	{"aw8697_reserved_260.bin"},
+	{"aw8697_reserved_261.bin"},
+	{"aw8697_reserved_262.bin"},
+	{"aw8697_reserved_263.bin"},
+	{"aw8697_reserved_264.bin"},
+	{"aw8697_reserved_265.bin"},
+	{"aw8697_reserved_266.bin"},
+	{"aw8697_reserved_267.bin"},
+	{"aw8697_reserved_268.bin"},
+	{"aw8697_reserved_269.bin"},
+	{"aw8697_reserved_270.bin"},
+	{"aw8697_reserved_271.bin"},
+	{"aw8697_reserved_272.bin"},
+	{"aw8697_reserved_273.bin"},
+	{"aw8697_reserved_274.bin"},
+	{"aw8697_reserved_275.bin"},
+	{"aw8697_reserved_276.bin"},
+	{"aw8697_reserved_277.bin"},
+	{"aw8697_reserved_278.bin"},
+	{"aw8697_reserved_279.bin"},
+	{"aw8697_reserved_280.bin"},
+	{"aw8697_reserved_281.bin"},
+	{"aw8697_reserved_282.bin"},
+	{"aw8697_reserved_283.bin"},
+	{"aw8697_reserved_284.bin"},
+	{"aw8697_reserved_285.bin"},
+	{"aw8697_reserved_286.bin"},
+	{"aw8697_reserved_287.bin"},
+	{"aw8697_reserved_288.bin"},
+	{"aw8697_reserved_289.bin"},
+	{"aw8697_reserved_290.bin"},
+	{"aw8697_reserved_291.bin"},
+	{"aw8697_reserved_292.bin"},
+	{"aw8697_reserved_293.bin"},
+	{"aw8697_reserved_294.bin"},
+	{"aw8697_reserved_295.bin"},
+	{"aw8697_reserved_296.bin"},
+	{"aw8697_reserved_297.bin"},
+	{"aw8697_reserved_298.bin"},
+	{"aw8697_reserved_299.bin"},
+	{"aw8697_reserved_300.bin"},
+	{"aw8697_reserved_301.bin"},
+	{"aw8697_reserved_302.bin"},
+	{"aw8697_reserved_303.bin"},
+	{"aw8697_reserved_304.bin"},
+	{"aw8697_reserved_305.bin"},
+	{"aw8697_reserved_306.bin"},
+	{"aw8697_reserved_307.bin"},
+	{"aw8697_reserved_308.bin"},
+	{"aw8697_reserved_309.bin"},
+	{"aw8697_reserved_310.bin"},
+	{"aw8697_reserved_311.bin"},
+	{"aw8697_reserved_312.bin"},
+	{"aw8697_reserved_313.bin"},
+	{"aw8697_reserved_314.bin"},
+	{"aw8697_reserved_315.bin"},
+	{"aw8697_reserved_316.bin"},
+	{"aw8697_reserved_317.bin"},
+	{"aw8697_reserved_318.bin"},
+	{"aw8697_reserved_319.bin"},
+	{"aw8697_reserved_320.bin"},
+	{"aw8697_reserved_321.bin"},
+	{"aw8697_reserved_322.bin"},
+	{"aw8697_reserved_323.bin"},
+	{"aw8697_reserved_324.bin"},
+	{"aw8697_reserved_325.bin"},
+	{"aw8697_reserved_326.bin"},
+	{"aw8697_reserved_327.bin"},
+	{"aw8697_reserved_328.bin"},
+	{"aw8697_reserved_329.bin"},
+	{"aw8697_reserved_330.bin"},
+	{"aw8697_reserved_331.bin"},
+	{"aw8697_reserved_332.bin"},
+	{"aw8697_reserved_333.bin"},
+	{"aw8697_reserved_334.bin"},
+	{"aw8697_reserved_335.bin"},
+	{"aw8697_reserved_336.bin"},
+	{"aw8697_reserved_337.bin"},
+	{"aw8697_reserved_338.bin"},
+	{"aw8697_reserved_339.bin"},
+	{"aw8697_reserved_340.bin"},
+	{"aw8697_reserved_341.bin"},
+	{"aw8697_reserved_342.bin"},
+	{"aw8697_reserved_343.bin"},
+	{"aw8697_reserved_344.bin"},
+	{"aw8697_reserved_345.bin"},
+	{"aw8697_reserved_346.bin"},
+	{"aw8697_reserved_347.bin"},
+	{"aw8697_reserved_348.bin"},
+	{"aw8697_reserved_349.bin"},
+	{"aw8697_reserved_350.bin"},
+	{"aw8697_reserved_351.bin"},
+	{"aw8697_reserved_352.bin"},
+	{"aw8697_reserved_353.bin"},
+	{"aw8697_reserved_354.bin"},
+	{"aw8697_reserved_355.bin"},
+	{"aw8697_reserved_356.bin"},
+	{"aw8697_reserved_357.bin"},
+	{"aw8697_reserved_358.bin"},
+	{"aw8697_reserved_359.bin"},
+	{"aw8697_reserved_360.bin"},
+	{"aw8697_reserved_361.bin"},
+	{"aw8697_reserved_362.bin"},
+	{"aw8697_reserved_363.bin"},
+	{"aw8697_reserved_364.bin"},
+	{"aw8697_reserved_365.bin"},
+	{"aw8697_reserved_366.bin"},
+	{"aw8697_reserved_367.bin"},
+	{"aw8697_reserved_368.bin"},
+	{"aw8697_reserved_369.bin"},
+	{"aw8697_reserved_370.bin"},
+
+	/* Add for OS14 Start */
+	{"aw8697_Nightsky_RTP_371_166Hz.bin"},
+	{"aw8697_TheStars_RTP_372_166Hz.bin"},
+	{"aw8697_TheSunrise_RTP_373_166Hz.bin"},
+	{"aw8697_TheSunset_RTP_374_166Hz.bin"},
+	{"aw8697_Meditate_RTP_375_166Hz.bin"},
+	{"aw8697_Distant_RTP_376_166Hz.bin"},
+	{"aw8697_Pond_RTP_377_166Hz.bin"},
+	{"aw8697_Moonlotus_RTP_378_166Hz.bin"},
+	{"aw8697_Ripplingwater_RTP_379_166Hz.bin"},
+	{"aw8697_Shimmer_RTP_380_166Hz.bin"},
+	{"aw8697_Batheearth_RTP_381_166Hz.bin"},
+	{"aw8697_Junglemorning_RTP_382_166Hz.bin"},
+	{"aw8697_Silver_RTP_383_166Hz.bin"},
+	{"aw8697_Elegantquiet_RTP_384_166Hz.bin"},
+	{"aw8697_Summerbeach_RTP_385_166Hz.bin"},
+	{"aw8697_Summernight_RTP_386_166Hz.bin"},
+	{"aw8697_Icesnow_RTP_387_166Hz.bin"},
+	{"aw8697_Wintersnow_RTP_388_166Hz.bin"},
+	{"aw8697_Rainforest_RTP_389_166Hz.bin"},
+	{"aw8697_Raineverything_RTP_390_166Hz.bin"},
+	{"aw8697_Staracross_RTP_391_166Hz.bin"},
+	{"aw8697_Fullmoon_RTP_392_166Hz.bin"},
+	{"aw8697_Clouds_RTP_393_166Hz.bin"},
+	{"aw8697_Wonderland_RTP_394_166Hz.bin"},
+	{"aw8697_Still_RTP_395_166Hz.bin"},
+	{"aw8697_Haunting_RTP_396_166Hz.bin"},
+	{"aw8697_Dragonfly_RTP_397_166Hz.bin"},
+	{"aw8697_Dropwater_RTP_398_166Hz.bin"},
+	{"aw8697_Fluctuation_RTP_399_166Hz.bin"},
+	{"aw8697_Blow_RTP_400_166Hz.bin"},
+	{"aw8697_Leaveslight_RTP_401_166Hz.bin"},
+	{"aw8697_Warmsun_RTP_402_166Hz.bin"},
+	{"aw8697_Snowflake_RTP_403_166Hz.bin"},
+	{"aw8697_Crystalclear_RTP_404_166Hz.bin"},
+	{"aw8697_Insects_RTP_405_166Hz.bin"},
+	{"aw8697_Dew_RTP_406_166Hz.bin"},
+	{"aw8697_Shine_RTP_407_166Hz.bin"},
+	{"aw8697_Frost_RTP_408_166Hz.bin"},
+	{"aw8697_Rainsplash_RTP_409_166Hz.bin"},
+	{"aw8697_Raindrop_RTP_410_166Hz.bin"},
+	/* Add for OS14 End */
 };
 
 static char aw_rtp_name_174Hz[][AW_RTP_NAME_MAX] = {
@@ -1121,6 +1553,220 @@ static char aw_rtp_name_174Hz[][AW_RTP_NAME_MAX] = {
 	{"aw8697_reserved_198.bin"},
 	{"aw8697_reserved_199.bin"},
 	{"aw8697_reserved_200.bin"},
+
+        {"aw8697_reserved_201.bin"},
+	{"aw8697_reserved_202.bin"},
+	{"aw8697_reserved_203.bin"},
+	{"aw8697_reserved_204.bin"},
+	{"aw8697_reserved_205.bin"},
+	{"aw8697_reserved_206.bin"},
+	{"aw8697_reserved_207.bin"},
+	{"aw8697_reserved_208.bin"},
+	{"aw8697_reserved_209.bin"},
+	{"aw8697_reserved_210.bin"},
+	{"aw8697_reserved_211.bin"},
+	{"aw8697_reserved_212.bin"},
+	{"aw8697_reserved_213.bin"},
+	{"aw8697_reserved_214.bin"},
+	{"aw8697_reserved_215.bin"},
+	{"aw8697_reserved_216.bin"},
+	{"aw8697_reserved_217.bin"},
+	{"aw8697_reserved_218.bin"},
+	{"aw8697_reserved_219.bin"},
+	{"aw8697_reserved_220.bin"},
+	{"aw8697_reserved_221.bin"},
+	{"aw8697_reserved_222.bin"},
+	{"aw8697_reserved_223.bin"},
+	{"aw8697_reserved_224.bin"},
+	{"aw8697_reserved_225.bin"},
+	{"aw8697_reserved_226.bin"},
+	{"aw8697_reserved_227.bin"},
+	{"aw8697_reserved_228.bin"},
+	{"aw8697_reserved_229.bin"},
+	{"aw8697_reserved_230.bin"},
+	{"aw8697_reserved_231.bin"},
+	{"aw8697_reserved_232.bin"},
+	{"aw8697_reserved_233.bin"},
+	{"aw8697_reserved_234.bin"},
+	{"aw8697_reserved_235.bin"},
+	{"aw8697_reserved_236.bin"},
+	{"aw8697_reserved_237.bin"},
+	{"aw8697_reserved_238.bin"},
+	{"aw8697_reserved_239.bin"},
+	{"aw8697_reserved_240.bin"},
+	{"aw8697_reserved_241.bin"},
+	{"aw8697_reserved_242.bin"},
+	{"aw8697_reserved_243.bin"},
+	{"aw8697_reserved_244.bin"},
+	{"aw8697_reserved_245.bin"},
+	{"aw8697_reserved_246.bin"},
+	{"aw8697_reserved_247.bin"},
+	{"aw8697_reserved_248.bin"},
+	{"aw8697_reserved_249.bin"},
+	{"aw8697_reserved_250.bin"},
+	{"aw8697_reserved_251.bin"},
+	{"aw8697_reserved_252.bin"},
+	{"aw8697_reserved_253.bin"},
+	{"aw8697_reserved_254.bin"},
+	{"aw8697_reserved_255.bin"},
+	{"aw8697_reserved_256.bin"},
+	{"aw8697_reserved_257.bin"},
+	{"aw8697_reserved_258.bin"},
+	{"aw8697_reserved_259.bin"},
+	{"aw8697_reserved_260.bin"},
+	{"aw8697_reserved_261.bin"},
+	{"aw8697_reserved_262.bin"},
+	{"aw8697_reserved_263.bin"},
+	{"aw8697_reserved_264.bin"},
+	{"aw8697_reserved_265.bin"},
+	{"aw8697_reserved_266.bin"},
+	{"aw8697_reserved_267.bin"},
+	{"aw8697_reserved_268.bin"},
+	{"aw8697_reserved_269.bin"},
+	{"aw8697_reserved_270.bin"},
+	{"aw8697_reserved_271.bin"},
+	{"aw8697_reserved_272.bin"},
+	{"aw8697_reserved_273.bin"},
+	{"aw8697_reserved_274.bin"},
+	{"aw8697_reserved_275.bin"},
+	{"aw8697_reserved_276.bin"},
+	{"aw8697_reserved_277.bin"},
+	{"aw8697_reserved_278.bin"},
+	{"aw8697_reserved_279.bin"},
+	{"aw8697_reserved_280.bin"},
+	{"aw8697_reserved_281.bin"},
+	{"aw8697_reserved_282.bin"},
+	{"aw8697_reserved_283.bin"},
+	{"aw8697_reserved_284.bin"},
+	{"aw8697_reserved_285.bin"},
+	{"aw8697_reserved_286.bin"},
+	{"aw8697_reserved_287.bin"},
+	{"aw8697_reserved_288.bin"},
+	{"aw8697_reserved_289.bin"},
+	{"aw8697_reserved_290.bin"},
+	{"aw8697_reserved_291.bin"},
+	{"aw8697_reserved_292.bin"},
+	{"aw8697_reserved_293.bin"},
+	{"aw8697_reserved_294.bin"},
+	{"aw8697_reserved_295.bin"},
+	{"aw8697_reserved_296.bin"},
+	{"aw8697_reserved_297.bin"},
+	{"aw8697_reserved_298.bin"},
+	{"aw8697_reserved_299.bin"},
+	{"aw8697_reserved_300.bin"},
+	{"aw8697_reserved_301.bin"},
+	{"aw8697_reserved_302.bin"},
+	{"aw8697_reserved_303.bin"},
+	{"aw8697_reserved_304.bin"},
+	{"aw8697_reserved_305.bin"},
+	{"aw8697_reserved_306.bin"},
+	{"aw8697_reserved_307.bin"},
+	{"aw8697_reserved_308.bin"},
+	{"aw8697_reserved_309.bin"},
+	{"aw8697_reserved_310.bin"},
+	{"aw8697_reserved_311.bin"},
+	{"aw8697_reserved_312.bin"},
+	{"aw8697_reserved_313.bin"},
+	{"aw8697_reserved_314.bin"},
+	{"aw8697_reserved_315.bin"},
+	{"aw8697_reserved_316.bin"},
+	{"aw8697_reserved_317.bin"},
+	{"aw8697_reserved_318.bin"},
+	{"aw8697_reserved_319.bin"},
+	{"aw8697_reserved_320.bin"},
+	{"aw8697_reserved_321.bin"},
+	{"aw8697_reserved_322.bin"},
+	{"aw8697_reserved_323.bin"},
+	{"aw8697_reserved_324.bin"},
+	{"aw8697_reserved_325.bin"},
+	{"aw8697_reserved_326.bin"},
+	{"aw8697_reserved_327.bin"},
+	{"aw8697_reserved_328.bin"},
+	{"aw8697_reserved_329.bin"},
+	{"aw8697_reserved_330.bin"},
+	{"aw8697_reserved_331.bin"},
+	{"aw8697_reserved_332.bin"},
+	{"aw8697_reserved_333.bin"},
+	{"aw8697_reserved_334.bin"},
+	{"aw8697_reserved_335.bin"},
+	{"aw8697_reserved_336.bin"},
+	{"aw8697_reserved_337.bin"},
+	{"aw8697_reserved_338.bin"},
+	{"aw8697_reserved_339.bin"},
+	{"aw8697_reserved_340.bin"},
+	{"aw8697_reserved_341.bin"},
+	{"aw8697_reserved_342.bin"},
+	{"aw8697_reserved_343.bin"},
+	{"aw8697_reserved_344.bin"},
+	{"aw8697_reserved_345.bin"},
+	{"aw8697_reserved_346.bin"},
+	{"aw8697_reserved_347.bin"},
+	{"aw8697_reserved_348.bin"},
+	{"aw8697_reserved_349.bin"},
+	{"aw8697_reserved_350.bin"},
+	{"aw8697_reserved_351.bin"},
+	{"aw8697_reserved_352.bin"},
+	{"aw8697_reserved_353.bin"},
+	{"aw8697_reserved_354.bin"},
+	{"aw8697_reserved_355.bin"},
+	{"aw8697_reserved_356.bin"},
+	{"aw8697_reserved_357.bin"},
+	{"aw8697_reserved_358.bin"},
+	{"aw8697_reserved_359.bin"},
+	{"aw8697_reserved_360.bin"},
+	{"aw8697_reserved_361.bin"},
+	{"aw8697_reserved_362.bin"},
+	{"aw8697_reserved_363.bin"},
+	{"aw8697_reserved_364.bin"},
+	{"aw8697_reserved_365.bin"},
+	{"aw8697_reserved_366.bin"},
+	{"aw8697_reserved_367.bin"},
+	{"aw8697_reserved_368.bin"},
+	{"aw8697_reserved_369.bin"},
+	{"aw8697_reserved_370.bin"},
+
+	/* Add for OS14 Start */
+	{"aw8697_Nightsky_RTP_371_174Hz.bin"},
+	{"aw8697_TheStars_RTP_372_174Hz.bin"},
+	{"aw8697_TheSunrise_RTP_373_174Hz.bin"},
+	{"aw8697_TheSunset_RTP_374_174Hz.bin"},
+	{"aw8697_Meditate_RTP_375_174Hz.bin"},
+	{"aw8697_Distant_RTP_376_174Hz.bin"},
+	{"aw8697_Pond_RTP_377_174Hz.bin"},
+	{"aw8697_Moonlotus_RTP_378_174Hz.bin"},
+	{"aw8697_Ripplingwater_RTP_379_174Hz.bin"},
+	{"aw8697_Shimmer_RTP_380_174Hz.bin"},
+	{"aw8697_Batheearth_RTP_381_174Hz.bin"},
+	{"aw8697_Junglemorning_RTP_382_174Hz.bin"},
+	{"aw8697_Silver_RTP_383_174Hz.bin"},
+	{"aw8697_Elegantquiet_RTP_384_174Hz.bin"},
+	{"aw8697_Summerbeach_RTP_385_174Hz.bin"},
+	{"aw8697_Summernight_RTP_386_174Hz.bin"},
+	{"aw8697_Icesnow_RTP_387_174Hz.bin"},
+	{"aw8697_Wintersnow_RTP_388_174Hz.bin"},
+	{"aw8697_Rainforest_RTP_389_174Hz.bin"},
+	{"aw8697_Raineverything_RTP_390_174Hz.bin"},
+	{"aw8697_Staracross_RTP_391_174Hz.bin"},
+	{"aw8697_Fullmoon_RTP_392_174Hz.bin"},
+	{"aw8697_Clouds_RTP_393_174Hz.bin"},
+	{"aw8697_Wonderland_RTP_394_174Hz.bin"},
+	{"aw8697_Still_RTP_395_174Hz.bin"},
+	{"aw8697_Haunting_RTP_396_174Hz.bin"},
+	{"aw8697_Dragonfly_RTP_397_174Hz.bin"},
+	{"aw8697_Dropwater_RTP_398_174Hz.bin"},
+	{"aw8697_Fluctuation_RTP_399_174Hz.bin"},
+	{"aw8697_Blow_RTP_400_174Hz.bin"},
+	{"aw8697_Leaveslight_RTP_401_174Hz.bin"},
+	{"aw8697_Warmsun_RTP_402_174Hz.bin"},
+	{"aw8697_Snowflake_RTP_403_174Hz.bin"},
+	{"aw8697_Crystalclear_RTP_404_174Hz.bin"},
+	{"aw8697_Insects_RTP_405_174Hz.bin"},
+	{"aw8697_Dew_RTP_406_174Hz.bin"},
+	{"aw8697_Shine_RTP_407_174Hz.bin"},
+	{"aw8697_Frost_RTP_408_174Hz.bin"},
+	{"aw8697_Rainsplash_RTP_409_174Hz.bin"},
+	{"aw8697_Raindrop_RTP_410_174Hz.bin"},
+	/* Add for OS14 End */
 };
 
 static char aw_rtp_name_178Hz[][AW_RTP_NAME_MAX] = {
@@ -1340,6 +1986,220 @@ static char aw_rtp_name_178Hz[][AW_RTP_NAME_MAX] = {
 	{"aw8697_reserved_198.bin"},
 	{"aw8697_reserved_199.bin"},
 	{"aw8697_reserved_200.bin"},
+
+        {"aw8697_reserved_201.bin"},
+	{"aw8697_reserved_202.bin"},
+	{"aw8697_reserved_203.bin"},
+	{"aw8697_reserved_204.bin"},
+	{"aw8697_reserved_205.bin"},
+	{"aw8697_reserved_206.bin"},
+	{"aw8697_reserved_207.bin"},
+	{"aw8697_reserved_208.bin"},
+	{"aw8697_reserved_209.bin"},
+	{"aw8697_reserved_210.bin"},
+	{"aw8697_reserved_211.bin"},
+	{"aw8697_reserved_212.bin"},
+	{"aw8697_reserved_213.bin"},
+	{"aw8697_reserved_214.bin"},
+	{"aw8697_reserved_215.bin"},
+	{"aw8697_reserved_216.bin"},
+	{"aw8697_reserved_217.bin"},
+	{"aw8697_reserved_218.bin"},
+	{"aw8697_reserved_219.bin"},
+	{"aw8697_reserved_220.bin"},
+	{"aw8697_reserved_221.bin"},
+	{"aw8697_reserved_222.bin"},
+	{"aw8697_reserved_223.bin"},
+	{"aw8697_reserved_224.bin"},
+	{"aw8697_reserved_225.bin"},
+	{"aw8697_reserved_226.bin"},
+	{"aw8697_reserved_227.bin"},
+	{"aw8697_reserved_228.bin"},
+	{"aw8697_reserved_229.bin"},
+	{"aw8697_reserved_230.bin"},
+	{"aw8697_reserved_231.bin"},
+	{"aw8697_reserved_232.bin"},
+	{"aw8697_reserved_233.bin"},
+	{"aw8697_reserved_234.bin"},
+	{"aw8697_reserved_235.bin"},
+	{"aw8697_reserved_236.bin"},
+	{"aw8697_reserved_237.bin"},
+	{"aw8697_reserved_238.bin"},
+	{"aw8697_reserved_239.bin"},
+	{"aw8697_reserved_240.bin"},
+	{"aw8697_reserved_241.bin"},
+	{"aw8697_reserved_242.bin"},
+	{"aw8697_reserved_243.bin"},
+	{"aw8697_reserved_244.bin"},
+	{"aw8697_reserved_245.bin"},
+	{"aw8697_reserved_246.bin"},
+	{"aw8697_reserved_247.bin"},
+	{"aw8697_reserved_248.bin"},
+	{"aw8697_reserved_249.bin"},
+	{"aw8697_reserved_250.bin"},
+	{"aw8697_reserved_251.bin"},
+	{"aw8697_reserved_252.bin"},
+	{"aw8697_reserved_253.bin"},
+	{"aw8697_reserved_254.bin"},
+	{"aw8697_reserved_255.bin"},
+	{"aw8697_reserved_256.bin"},
+	{"aw8697_reserved_257.bin"},
+	{"aw8697_reserved_258.bin"},
+	{"aw8697_reserved_259.bin"},
+	{"aw8697_reserved_260.bin"},
+	{"aw8697_reserved_261.bin"},
+	{"aw8697_reserved_262.bin"},
+	{"aw8697_reserved_263.bin"},
+	{"aw8697_reserved_264.bin"},
+	{"aw8697_reserved_265.bin"},
+	{"aw8697_reserved_266.bin"},
+	{"aw8697_reserved_267.bin"},
+	{"aw8697_reserved_268.bin"},
+	{"aw8697_reserved_269.bin"},
+	{"aw8697_reserved_270.bin"},
+	{"aw8697_reserved_271.bin"},
+	{"aw8697_reserved_272.bin"},
+	{"aw8697_reserved_273.bin"},
+	{"aw8697_reserved_274.bin"},
+	{"aw8697_reserved_275.bin"},
+	{"aw8697_reserved_276.bin"},
+	{"aw8697_reserved_277.bin"},
+	{"aw8697_reserved_278.bin"},
+	{"aw8697_reserved_279.bin"},
+	{"aw8697_reserved_280.bin"},
+	{"aw8697_reserved_281.bin"},
+	{"aw8697_reserved_282.bin"},
+	{"aw8697_reserved_283.bin"},
+	{"aw8697_reserved_284.bin"},
+	{"aw8697_reserved_285.bin"},
+	{"aw8697_reserved_286.bin"},
+	{"aw8697_reserved_287.bin"},
+	{"aw8697_reserved_288.bin"},
+	{"aw8697_reserved_289.bin"},
+	{"aw8697_reserved_290.bin"},
+	{"aw8697_reserved_291.bin"},
+	{"aw8697_reserved_292.bin"},
+	{"aw8697_reserved_293.bin"},
+	{"aw8697_reserved_294.bin"},
+	{"aw8697_reserved_295.bin"},
+	{"aw8697_reserved_296.bin"},
+	{"aw8697_reserved_297.bin"},
+	{"aw8697_reserved_298.bin"},
+	{"aw8697_reserved_299.bin"},
+	{"aw8697_reserved_300.bin"},
+	{"aw8697_reserved_301.bin"},
+	{"aw8697_reserved_302.bin"},
+	{"aw8697_reserved_303.bin"},
+	{"aw8697_reserved_304.bin"},
+	{"aw8697_reserved_305.bin"},
+	{"aw8697_reserved_306.bin"},
+	{"aw8697_reserved_307.bin"},
+	{"aw8697_reserved_308.bin"},
+	{"aw8697_reserved_309.bin"},
+	{"aw8697_reserved_310.bin"},
+	{"aw8697_reserved_311.bin"},
+	{"aw8697_reserved_312.bin"},
+	{"aw8697_reserved_313.bin"},
+	{"aw8697_reserved_314.bin"},
+	{"aw8697_reserved_315.bin"},
+	{"aw8697_reserved_316.bin"},
+	{"aw8697_reserved_317.bin"},
+	{"aw8697_reserved_318.bin"},
+	{"aw8697_reserved_319.bin"},
+	{"aw8697_reserved_320.bin"},
+	{"aw8697_reserved_321.bin"},
+	{"aw8697_reserved_322.bin"},
+	{"aw8697_reserved_323.bin"},
+	{"aw8697_reserved_324.bin"},
+	{"aw8697_reserved_325.bin"},
+	{"aw8697_reserved_326.bin"},
+	{"aw8697_reserved_327.bin"},
+	{"aw8697_reserved_328.bin"},
+	{"aw8697_reserved_329.bin"},
+	{"aw8697_reserved_330.bin"},
+	{"aw8697_reserved_331.bin"},
+	{"aw8697_reserved_332.bin"},
+	{"aw8697_reserved_333.bin"},
+	{"aw8697_reserved_334.bin"},
+	{"aw8697_reserved_335.bin"},
+	{"aw8697_reserved_336.bin"},
+	{"aw8697_reserved_337.bin"},
+	{"aw8697_reserved_338.bin"},
+	{"aw8697_reserved_339.bin"},
+	{"aw8697_reserved_340.bin"},
+	{"aw8697_reserved_341.bin"},
+	{"aw8697_reserved_342.bin"},
+	{"aw8697_reserved_343.bin"},
+	{"aw8697_reserved_344.bin"},
+	{"aw8697_reserved_345.bin"},
+	{"aw8697_reserved_346.bin"},
+	{"aw8697_reserved_347.bin"},
+	{"aw8697_reserved_348.bin"},
+	{"aw8697_reserved_349.bin"},
+	{"aw8697_reserved_350.bin"},
+	{"aw8697_reserved_351.bin"},
+	{"aw8697_reserved_352.bin"},
+	{"aw8697_reserved_353.bin"},
+	{"aw8697_reserved_354.bin"},
+	{"aw8697_reserved_355.bin"},
+	{"aw8697_reserved_356.bin"},
+	{"aw8697_reserved_357.bin"},
+	{"aw8697_reserved_358.bin"},
+	{"aw8697_reserved_359.bin"},
+	{"aw8697_reserved_360.bin"},
+	{"aw8697_reserved_361.bin"},
+	{"aw8697_reserved_362.bin"},
+	{"aw8697_reserved_363.bin"},
+	{"aw8697_reserved_364.bin"},
+	{"aw8697_reserved_365.bin"},
+	{"aw8697_reserved_366.bin"},
+	{"aw8697_reserved_367.bin"},
+	{"aw8697_reserved_368.bin"},
+	{"aw8697_reserved_369.bin"},
+	{"aw8697_reserved_370.bin"},
+
+	/* Add for OS14 Start */
+	{"aw8697_Nightsky_RTP_371_178Hz.bin"},
+	{"aw8697_TheStars_RTP_372_178Hz.bin"},
+	{"aw8697_TheSunrise_RTP_373_178Hz.bin"},
+	{"aw8697_TheSunset_RTP_374_178Hz.bin"},
+	{"aw8697_Meditate_RTP_375_178Hz.bin"},
+	{"aw8697_Distant_RTP_376_178Hz.bin"},
+	{"aw8697_Pond_RTP_377_178Hz.bin"},
+	{"aw8697_Moonlotus_RTP_378_178Hz.bin"},
+	{"aw8697_Ripplingwater_RTP_379_178Hz.bin"},
+	{"aw8697_Shimmer_RTP_380_178Hz.bin"},
+	{"aw8697_Batheearth_RTP_381_178Hz.bin"},
+	{"aw8697_Junglemorning_RTP_382_178Hz.bin"},
+	{"aw8697_Silver_RTP_383_178Hz.bin"},
+	{"aw8697_Elegantquiet_RTP_384_178Hz.bin"},
+	{"aw8697_Summerbeach_RTP_385_178Hz.bin"},
+	{"aw8697_Summernight_RTP_386_178Hz.bin"},
+	{"aw8697_Icesnow_RTP_387_178Hz.bin"},
+	{"aw8697_Wintersnow_RTP_388_178Hz.bin"},
+	{"aw8697_Rainforest_RTP_389_178Hz.bin"},
+	{"aw8697_Raineverything_RTP_390_178Hz.bin"},
+	{"aw8697_Staracross_RTP_391_178Hz.bin"},
+	{"aw8697_Fullmoon_RTP_392_178Hz.bin"},
+	{"aw8697_Clouds_RTP_393_178Hz.bin"},
+	{"aw8697_Wonderland_RTP_394_178Hz.bin"},
+	{"aw8697_Still_RTP_395_178Hz.bin"},
+	{"aw8697_Haunting_RTP_396_178Hz.bin"},
+	{"aw8697_Dragonfly_RTP_397_178Hz.bin"},
+	{"aw8697_Dropwater_RTP_398_178Hz.bin"},
+	{"aw8697_Fluctuation_RTP_399_178Hz.bin"},
+	{"aw8697_Blow_RTP_400_178Hz.bin"},
+	{"aw8697_Leaveslight_RTP_401_178Hz.bin"},
+	{"aw8697_Warmsun_RTP_402_178Hz.bin"},
+	{"aw8697_Snowflake_RTP_403_178Hz.bin"},
+	{"aw8697_Crystalclear_RTP_404_178Hz.bin"},
+	{"aw8697_Insects_RTP_405_178Hz.bin"},
+	{"aw8697_Dew_RTP_406_178Hz.bin"},
+	{"aw8697_Shine_RTP_407_178Hz.bin"},
+	{"aw8697_Frost_RTP_408_178Hz.bin"},
+	{"aw8697_Rainsplash_RTP_409_178Hz.bin"},
+	{"aw8697_Raindrop_RTP_410_178Hz.bin"},
+	/* Add for OS14 End */
 };
 #endif
 
@@ -1786,6 +2646,220 @@ static char aw_rtp_name[][AW_RTP_NAME_MAX] = {
 	{"aw8697_reserved_198.bin"},
 	{"aw8697_reserved_199.bin"},
 	{"aw8697_reserved_200.bin"},
+
+        {"aw8697_reserved_201.bin"},
+	{"aw8697_reserved_202.bin"},
+	{"aw8697_reserved_203.bin"},
+	{"aw8697_reserved_204.bin"},
+	{"aw8697_reserved_205.bin"},
+	{"aw8697_reserved_206.bin"},
+	{"aw8697_reserved_207.bin"},
+	{"aw8697_reserved_208.bin"},
+	{"aw8697_reserved_209.bin"},
+	{"aw8697_reserved_210.bin"},
+	{"aw8697_reserved_211.bin"},
+	{"aw8697_reserved_212.bin"},
+	{"aw8697_reserved_213.bin"},
+	{"aw8697_reserved_214.bin"},
+	{"aw8697_reserved_215.bin"},
+	{"aw8697_reserved_216.bin"},
+	{"aw8697_reserved_217.bin"},
+	{"aw8697_reserved_218.bin"},
+	{"aw8697_reserved_219.bin"},
+	{"aw8697_reserved_220.bin"},
+	{"aw8697_reserved_221.bin"},
+	{"aw8697_reserved_222.bin"},
+	{"aw8697_reserved_223.bin"},
+	{"aw8697_reserved_224.bin"},
+	{"aw8697_reserved_225.bin"},
+	{"aw8697_reserved_226.bin"},
+	{"aw8697_reserved_227.bin"},
+	{"aw8697_reserved_228.bin"},
+	{"aw8697_reserved_229.bin"},
+	{"aw8697_reserved_230.bin"},
+	{"aw8697_reserved_231.bin"},
+	{"aw8697_reserved_232.bin"},
+	{"aw8697_reserved_233.bin"},
+	{"aw8697_reserved_234.bin"},
+	{"aw8697_reserved_235.bin"},
+	{"aw8697_reserved_236.bin"},
+	{"aw8697_reserved_237.bin"},
+	{"aw8697_reserved_238.bin"},
+	{"aw8697_reserved_239.bin"},
+	{"aw8697_reserved_240.bin"},
+	{"aw8697_reserved_241.bin"},
+	{"aw8697_reserved_242.bin"},
+	{"aw8697_reserved_243.bin"},
+	{"aw8697_reserved_244.bin"},
+	{"aw8697_reserved_245.bin"},
+	{"aw8697_reserved_246.bin"},
+	{"aw8697_reserved_247.bin"},
+	{"aw8697_reserved_248.bin"},
+	{"aw8697_reserved_249.bin"},
+	{"aw8697_reserved_250.bin"},
+	{"aw8697_reserved_251.bin"},
+	{"aw8697_reserved_252.bin"},
+	{"aw8697_reserved_253.bin"},
+	{"aw8697_reserved_254.bin"},
+	{"aw8697_reserved_255.bin"},
+	{"aw8697_reserved_256.bin"},
+	{"aw8697_reserved_257.bin"},
+	{"aw8697_reserved_258.bin"},
+	{"aw8697_reserved_259.bin"},
+	{"aw8697_reserved_260.bin"},
+	{"aw8697_reserved_261.bin"},
+	{"aw8697_reserved_262.bin"},
+	{"aw8697_reserved_263.bin"},
+	{"aw8697_reserved_264.bin"},
+	{"aw8697_reserved_265.bin"},
+	{"aw8697_reserved_266.bin"},
+	{"aw8697_reserved_267.bin"},
+	{"aw8697_reserved_268.bin"},
+	{"aw8697_reserved_269.bin"},
+	{"aw8697_reserved_270.bin"},
+	{"aw8697_reserved_271.bin"},
+	{"aw8697_reserved_272.bin"},
+	{"aw8697_reserved_273.bin"},
+	{"aw8697_reserved_274.bin"},
+	{"aw8697_reserved_275.bin"},
+	{"aw8697_reserved_276.bin"},
+	{"aw8697_reserved_277.bin"},
+	{"aw8697_reserved_278.bin"},
+	{"aw8697_reserved_279.bin"},
+	{"aw8697_reserved_280.bin"},
+	{"aw8697_reserved_281.bin"},
+	{"aw8697_reserved_282.bin"},
+	{"aw8697_reserved_283.bin"},
+	{"aw8697_reserved_284.bin"},
+	{"aw8697_reserved_285.bin"},
+	{"aw8697_reserved_286.bin"},
+	{"aw8697_reserved_287.bin"},
+	{"aw8697_reserved_288.bin"},
+	{"aw8697_reserved_289.bin"},
+	{"aw8697_reserved_290.bin"},
+	{"aw8697_reserved_291.bin"},
+	{"aw8697_reserved_292.bin"},
+	{"aw8697_reserved_293.bin"},
+	{"aw8697_reserved_294.bin"},
+	{"aw8697_reserved_295.bin"},
+	{"aw8697_reserved_296.bin"},
+	{"aw8697_reserved_297.bin"},
+	{"aw8697_reserved_298.bin"},
+	{"aw8697_reserved_299.bin"},
+	{"aw8697_reserved_300.bin"},
+	{"aw8697_reserved_301.bin"},
+	{"aw8697_reserved_302.bin"},
+	{"aw8697_reserved_303.bin"},
+	{"aw8697_reserved_304.bin"},
+	{"aw8697_reserved_305.bin"},
+	{"aw8697_reserved_306.bin"},
+	{"aw8697_reserved_307.bin"},
+	{"aw8697_reserved_308.bin"},
+	{"aw8697_reserved_309.bin"},
+	{"aw8697_reserved_310.bin"},
+	{"aw8697_reserved_311.bin"},
+	{"aw8697_reserved_312.bin"},
+	{"aw8697_reserved_313.bin"},
+	{"aw8697_reserved_314.bin"},
+	{"aw8697_reserved_315.bin"},
+	{"aw8697_reserved_316.bin"},
+	{"aw8697_reserved_317.bin"},
+	{"aw8697_reserved_318.bin"},
+	{"aw8697_reserved_319.bin"},
+	{"aw8697_reserved_320.bin"},
+	{"aw8697_reserved_321.bin"},
+	{"aw8697_reserved_322.bin"},
+	{"aw8697_reserved_323.bin"},
+	{"aw8697_reserved_324.bin"},
+	{"aw8697_reserved_325.bin"},
+	{"aw8697_reserved_326.bin"},
+	{"aw8697_reserved_327.bin"},
+	{"aw8697_reserved_328.bin"},
+	{"aw8697_reserved_329.bin"},
+	{"aw8697_reserved_330.bin"},
+	{"aw8697_reserved_331.bin"},
+	{"aw8697_reserved_332.bin"},
+	{"aw8697_reserved_333.bin"},
+	{"aw8697_reserved_334.bin"},
+	{"aw8697_reserved_335.bin"},
+	{"aw8697_reserved_336.bin"},
+	{"aw8697_reserved_337.bin"},
+	{"aw8697_reserved_338.bin"},
+	{"aw8697_reserved_339.bin"},
+	{"aw8697_reserved_340.bin"},
+	{"aw8697_reserved_341.bin"},
+	{"aw8697_reserved_342.bin"},
+	{"aw8697_reserved_343.bin"},
+	{"aw8697_reserved_344.bin"},
+	{"aw8697_reserved_345.bin"},
+	{"aw8697_reserved_346.bin"},
+	{"aw8697_reserved_347.bin"},
+	{"aw8697_reserved_348.bin"},
+	{"aw8697_reserved_349.bin"},
+	{"aw8697_reserved_350.bin"},
+	{"aw8697_reserved_351.bin"},
+	{"aw8697_reserved_352.bin"},
+	{"aw8697_reserved_353.bin"},
+	{"aw8697_reserved_354.bin"},
+	{"aw8697_reserved_355.bin"},
+	{"aw8697_reserved_356.bin"},
+	{"aw8697_reserved_357.bin"},
+	{"aw8697_reserved_358.bin"},
+	{"aw8697_reserved_359.bin"},
+	{"aw8697_reserved_360.bin"},
+	{"aw8697_reserved_361.bin"},
+	{"aw8697_reserved_362.bin"},
+	{"aw8697_reserved_363.bin"},
+	{"aw8697_reserved_364.bin"},
+	{"aw8697_reserved_365.bin"},
+	{"aw8697_reserved_366.bin"},
+	{"aw8697_reserved_367.bin"},
+	{"aw8697_reserved_368.bin"},
+	{"aw8697_reserved_369.bin"},
+	{"aw8697_reserved_370.bin"},
+
+	/* Add for OS14 Start */
+	{"aw8697_Nightsky_RTP_371.bin"},
+	{"aw8697_TheStars_RTP_372.bin"},
+	{"aw8697_TheSunrise_RTP_373.bin"},
+	{"aw8697_TheSunset_RTP_374.bin"},
+	{"aw8697_Meditate_RTP_375.bin"},
+	{"aw8697_Distant_RTP_376.bin"},
+	{"aw8697_Pond_RTP_377.bin"},
+	{"aw8697_Moonlotus_RTP_378.bin"},
+	{"aw8697_Ripplingwater_RTP_379.bin"},
+	{"aw8697_Shimmer_RTP_380.bin"},
+	{"aw8697_Batheearth_RTP_381.bin"},
+	{"aw8697_Junglemorning_RTP_382.bin"},
+	{"aw8697_Silver_RTP_383.bin"},
+	{"aw8697_Elegantquiet_RTP_384.bin"},
+	{"aw8697_Summerbeach_RTP_385.bin"},
+	{"aw8697_Summernight_RTP_386.bin"},
+	{"aw8697_Icesnow_RTP_387.bin"},
+	{"aw8697_Wintersnow_RTP_388.bin"},
+	{"aw8697_Rainforest_RTP_389.bin"},
+	{"aw8697_Raineverything_RTP_390.bin"},
+	{"aw8697_Staracross_RTP_391.bin"},
+	{"aw8697_Fullmoon_RTP_392.bin"},
+	{"aw8697_Clouds_RTP_393.bin"},
+	{"aw8697_Wonderland_RTP_394.bin"},
+	{"aw8697_Still_RTP_395.bin"},
+	{"aw8697_Haunting_RTP_396.bin"},
+	{"aw8697_Dragonfly_RTP_397.bin"},
+	{"aw8697_Dropwater_RTP_398.bin"},
+	{"aw8697_Fluctuation_RTP_399.bin"},
+	{"aw8697_Blow_RTP_400.bin"},
+	{"aw8697_Leaveslight_RTP_401.bin"},
+	{"aw8697_Warmsun_RTP_402.bin"},
+	{"aw8697_Snowflake_RTP_403.bin"},
+	{"aw8697_Crystalclear_RTP_404.bin"},
+	{"aw8697_Insects_RTP_405.bin"},
+	{"aw8697_Dew_RTP_406.bin"},
+	{"aw8697_Shine_RTP_407.bin"},
+	{"aw8697_Frost_RTP_408.bin"},
+	{"aw8697_Rainsplash_RTP_409.bin"},
+	{"aw8697_Raindrop_RTP_410.bin"},
+	/* Add for OS14 End */
 };
 
 #ifndef KERNEL_VERSION_510
@@ -2788,6 +3862,9 @@ static int container_init(int size)
 		aw_rtp = vmalloc(size);
 		if (!aw_rtp) {
 			aw_dev_err("%s: error allocating memory\n", __func__);
+#ifdef CONFIG_HAPTIC_FEEDBACK_MODULE
+			(void)oplus_haptic_track_mem_alloc_err(HAPTIC_MEM_ALLOC_TRACK, size, __func__);
+#endif
 			return -ENOMEM;
 		}
 		aw_container_size = size;
@@ -2825,6 +3902,9 @@ int i2c_r_bytes(struct aw_haptic *aw_haptic, uint8_t reg_addr, uint8_t *buf,
 	ret = i2c_transfer(aw_haptic->i2c->adapter, msg, ARRAY_SIZE(msg));
 	if (ret < 0) {
 		aw_dev_err("%s: transfer failed.", __func__);
+#ifdef CONFIG_HAPTIC_FEEDBACK_MODULE
+		(void)oplus_haptic_track_dev_err(HAPTIC_I2C_READ_TRACK_ERR, reg_addr, ret);
+#endif
 		return ret;
 	} else if (ret != 2) {
 		aw_dev_err("%s: transfer failed(size error).", __func__);
@@ -2851,6 +3931,9 @@ int i2c_w_bytes(struct aw_haptic *aw_haptic, uint8_t reg_addr, uint8_t *buf,
 	if (ret < 0) {
 		aw_dev_err("%s: i2c master send 0x%02x error\n",
 			   __func__, reg_addr);
+#ifdef CONFIG_HAPTIC_FEEDBACK_MODULE
+		(void)oplus_haptic_track_dev_err(HAPTIC_I2C_WRITE_TRACK_ERR, reg_addr, ret);
+#endif
 	}
 	kfree(data);
 	return ret;
@@ -2903,6 +3986,8 @@ static int parse_dt(struct device *dev, struct aw_haptic *aw_haptic,
 		aw_haptic->device_id = 815;
 	aw_dev_info("%s: device_id=%d\n", __func__, aw_haptic->device_id);
 
+	aw_haptic->custom_key_file_support = of_property_read_bool(np, "oplus,custom_key_file_support");
+	aw_dev_info("oplus,custom_key_file_support = %d\n", aw_haptic->custom_key_file_support);
 	if (of_property_read_u32(np, "oplus,aw86927_boost_voltage", &max_boost_voltage))
 		AW86927_HAPTIC_HIGH_LEVEL_REG_VAL = DEFAULT_BOOST_VOLT; /* boost 8.4V */
 	else
@@ -3416,6 +4501,9 @@ static int f0_cali(struct aw_haptic *aw_haptic)
 	if (aw_haptic->func->get_f0(aw_haptic)) {
 		aw_dev_err("%s: get f0 error, user defafult f0\n",
 			   __func__);
+#ifdef CONFIG_HAPTIC_FEEDBACK_MODULE
+		(void)oplus_haptic_track_fre_cail(HAPTIC_F0_CALI_TRACK, aw_haptic->f0, 0, "aw_haptic->func->get_f0 is null");
+#endif
 	} else {
 		/* max and min limit */
 		f0_limit = aw_haptic->f0;
@@ -3428,6 +4516,9 @@ static int f0_cali(struct aw_haptic *aw_haptic)
 			aw_dev_err("%s: f0 calibration out of range = %d!\n",
 				   __func__, aw_haptic->f0);
 			f0_limit = aw_haptic->info.f0_pre;
+#ifdef CONFIG_HAPTIC_FEEDBACK_MODULE
+			(void)oplus_haptic_track_fre_cail(HAPTIC_F0_CALI_TRACK, aw_haptic->f0, -ERANGE, "f0 out of range");
+#endif
 			return -ERANGE;
 		}
 		aw_dev_info("%s: f0_limit = %d\n", __func__,
@@ -3463,6 +4554,62 @@ static int f0_cali(struct aw_haptic *aw_haptic)
 	/* restore standby work mode */
 	aw_haptic->func->play_stop(aw_haptic);
 	return ret;
+}
+
+void get_f0_cali_data(struct aw_haptic *aw_haptic)
+{
+	char f0_cali_lra = 0;
+	uint32_t f0_limit = 0;
+	uint32_t f0_cali_min = aw_haptic->info.f0_pre *
+				(100 - aw_haptic->info.f0_cali_percent) / 100;
+	uint32_t f0_cali_max = aw_haptic->info.f0_pre *
+				(100 + aw_haptic->info.f0_cali_percent) / 100;
+	int f0_cali_step = 0;
+
+/* max and min limit */
+	f0_limit = aw_haptic->f0;
+	aw_dev_info("%s: f0_pre = %d, f0_cali_min = %d, f0_cali_max = %d, f0 = %d\n",
+			__func__, aw_haptic->info.f0_pre,
+			f0_cali_min, f0_cali_max, aw_haptic->f0);
+
+	if ((aw_haptic->f0 < f0_cali_min) ||
+		aw_haptic->f0 > f0_cali_max) {
+		aw_dev_err("%s: f0 calibration out of range = %d!\n",
+				__func__, aw_haptic->f0);
+		f0_limit = aw_haptic->info.f0_pre;
+#ifdef CONFIG_HAPTIC_FEEDBACK_MODULE
+		(void)oplus_haptic_track_fre_cail(HAPTIC_F0_CALI_TRACK, aw_haptic->f0, -ERANGE, "f0 out of range");
+#endif
+		return;
+	}
+	aw_dev_info("%s: f0_limit = %d\n", __func__,
+			(int)f0_limit);
+	/* calculate cali step */
+	f0_cali_step = 100000 * ((int)f0_limit -
+				(int)aw_haptic->info.f0_pre) /
+				((int)f0_limit * AW_OSC_CALI_ACCURACY);
+	aw_dev_info("%s: f0_cali_step = %d\n", __func__,
+			f0_cali_step);
+	if (f0_cali_step >= 0) {	/*f0_cali_step >= 0 */
+		if (f0_cali_step % 10 >= 5)
+			f0_cali_step = 32 + (f0_cali_step / 10 + 1);
+		else
+			f0_cali_step = 32 + f0_cali_step / 10;
+	} else {	/* f0_cali_step < 0 */
+		if (f0_cali_step % 10 <= -5)
+			f0_cali_step = 32 + (f0_cali_step / 10 - 1);
+		else
+			f0_cali_step = 32 + f0_cali_step / 10;
+	}
+	if (f0_cali_step > 31)
+		f0_cali_lra = (char)f0_cali_step - 32;
+	else
+		f0_cali_lra = (char)f0_cali_step + 32;
+	/* update cali step */
+	aw_haptic->f0_cali_data = (int)f0_cali_lra;
+
+	aw_dev_info("%s: f0_cali_data = 0x%02X\n",
+			__func__, aw_haptic->f0_cali_data);
 }
 
 static void rtp_trim_lra_cali(struct aw_haptic *aw_haptic)
@@ -3545,6 +4692,9 @@ static int rtp_osc_cali(struct aw_haptic *aw_haptic)
 	if (ret < 0) {
 		aw_dev_err("%s: failed to read %s\n", __func__,
 			   aw_rtp_name[0]);
+#ifdef CONFIG_HAPTIC_FEEDBACK_MODULE
+		(void)oplus_haptic_track_fre_cail(HAPTIC_OSC_CALI_TRACK, aw_haptic->f0, ret, "rtp_osc_cali request_firmware fail");
+#endif
 		return ret;
 	}
 	/*aw_haptic add stop,for irq interrupt during calibrate */
@@ -5104,6 +6254,7 @@ static ssize_t rtp_store(struct device *dev, struct device_attribute *attr,
 		|| (val >=  NEW_RING_START && val <= NEW_RING_END)
 		|| (val >=  OS12_NEW_RING_START && val <= OS12_NEW_RING_END)
 		|| (val >=  OPLUS_RING_START && val <= OPLUS_RING_END)
+                || (val >=  OS14_NEW_RING_START && val <= OS14_NEW_RING_END)
 		|| val == RINGTONES_SIMPLE_INDEX
 		|| val == RINGTONES_PURE_INDEX
 		|| val == AUDIO_READY_STATUS)) {
@@ -5137,8 +6288,14 @@ static ssize_t rtp_store(struct device *dev, struct device_attribute *attr,
 	mutex_unlock(&aw_haptic->lock);
 	if (val < (sizeof(aw_rtp_name)/AW_RTP_NAME_MAX)) {
 		aw_haptic->rtp_file_num = val;
-		if (val)
-			queue_work(system_unbound_wq, &aw_haptic->rtp_work);
+		if (val) {
+			if (aw_haptic->device_id == 815 &&
+				((val >= 302 && val <= 305) || (val >= 110 && val <= 112))) {
+				queue_work(system_unbound_wq, &aw_haptic->rtp_key_work);
+			} else {
+				queue_work(system_unbound_wq, &aw_haptic->rtp_work);
+			}
+		}
 
 	} else {
 		aw_dev_err("%s: rtp_file_num 0x%02x over max value \n",
@@ -5824,7 +6981,7 @@ static ssize_t f0_data_show(struct device *dev,
 	struct aw_haptic *aw_haptic = container_of(cdev, struct aw_haptic,
 						   vib_dev);
 
-	len += snprintf(buf + len, PAGE_SIZE - len, "f0_cali_data = 0x%02X\n",
+	len += snprintf(buf + len, PAGE_SIZE - len, "%d\n",
 			aw_haptic->f0_cali_data);
 
 	return len;
@@ -5845,6 +7002,10 @@ static ssize_t f0_data_store(struct device *dev,
 		return rc;
 	mutex_lock(&aw_haptic->lock);
 	aw_haptic->f0_cali_data = val;
+	aw_dev_info("%s: f0_cali_data = %d\n", __func__, aw_haptic->f0_cali_data);
+	if (aw_haptic->f0_cali_data == 0) {
+		get_f0_cali_data(aw_haptic);
+	}
 	aw_haptic->func->upload_lra(aw_haptic, AW_F0_CALI_LRA);
 	mutex_unlock(&aw_haptic->lock);
 	return count;
@@ -5858,7 +7019,7 @@ static ssize_t osc_data_show(struct device *dev,
 	struct aw_haptic *aw_haptic = container_of(cdev, struct aw_haptic,
 						   vib_dev);
 
-	len += snprintf(buf + len, PAGE_SIZE - len, "osc_cali_data = 0x%02X\n",
+	len += snprintf(buf + len, PAGE_SIZE - len, "%d\n",
 			aw_haptic->osc_cali_data);
 
 	return len;
@@ -5879,6 +7040,7 @@ static ssize_t osc_data_store(struct device *dev,
 		return rc;
 	mutex_lock(&aw_haptic->lock);
 	aw_haptic->osc_cali_data = val;
+	aw_dev_info("%s: osc_cali_data = %d\n", __func__, aw_haptic->osc_cali_data);
 	aw_haptic->func->upload_lra(aw_haptic, AW_OSC_CALI_LRA);
 	mutex_unlock(&aw_haptic->lock);
 	return count;
@@ -6386,6 +7548,369 @@ static struct attribute_group vibrator_attribute_group = {
 	.attrs = vibrator_attributes
 };
 
+#define OPLUS_162HZ_F0 1630
+#define OPLUS_166HZ_F0 1670
+#define OPLUS_170HZ_F0 1710
+#define OPLUS_174HZ_F0 1750
+#define OPLUS_178HZ_F0 1780
+
+#define SG_INPUT_DOWN_HIGH  302
+#define SG_INPUT_UP_HIGH    303
+#define SG_INPUT_DOWN_LOW   304
+#define SG_INPUT_UP_LOW     305
+#define INPUT_HIGH          112
+#define INPUT_MEDI          111
+#define INPUT_LOW           110
+
+#ifdef OPLUS_FEATURE_CHG_BASIC
+static uint8_t *custom_0809_rtp_key_file(struct aw_haptic *aw_haptic, uint32_t *data_len)
+{
+	switch(aw_haptic->rtp_file_num) {
+	case SG_INPUT_DOWN_HIGH:
+		if (aw_haptic->f0 <= OPLUS_162HZ_F0) {
+			*data_len = sizeof(aw_haptic_0809_rtp_302_162Hz);
+			return aw_haptic_0809_rtp_302_162Hz;
+		} else if (aw_haptic->f0 <= OPLUS_166HZ_F0) {
+			*data_len = sizeof(aw_haptic_0809_rtp_302_166Hz);
+			return aw_haptic_0809_rtp_302_166Hz;
+		} else if (aw_haptic->f0 <= OPLUS_170HZ_F0) {
+			*data_len = sizeof(aw_haptic_0809_rtp_302_170Hz);
+			return aw_haptic_0809_rtp_302_170Hz;
+		} else if (aw_haptic->f0 <= OPLUS_174HZ_F0) {
+			*data_len = sizeof(aw_haptic_0809_rtp_302_174Hz);
+			return aw_haptic_0809_rtp_302_174Hz;
+		} else {
+			*data_len = sizeof(aw_haptic_0809_rtp_302_178Hz);
+			return aw_haptic_0809_rtp_302_178Hz;
+		}
+		break;
+	case SG_INPUT_UP_HIGH:
+		if (aw_haptic->f0 <= OPLUS_162HZ_F0) {
+			*data_len = sizeof(aw_haptic_0809_rtp_303_162Hz);
+			return aw_haptic_0809_rtp_303_162Hz;
+		} else if (aw_haptic->f0 <= OPLUS_166HZ_F0) {
+			*data_len = sizeof(aw_haptic_0809_rtp_303_166Hz);
+			return aw_haptic_0809_rtp_303_166Hz;
+		} else if (aw_haptic->f0 <= OPLUS_170HZ_F0) {
+			*data_len = sizeof(aw_haptic_0809_rtp_303_170Hz);
+			return aw_haptic_0809_rtp_303_170Hz;
+		} else if (aw_haptic->f0 <= OPLUS_174HZ_F0) {
+			*data_len = sizeof(aw_haptic_0809_rtp_303_174Hz);
+			return aw_haptic_0809_rtp_303_174Hz;
+		} else {
+			*data_len = sizeof(aw_haptic_0809_rtp_303_178Hz);
+			return aw_haptic_0809_rtp_303_178Hz;
+		}
+		break;
+	case SG_INPUT_DOWN_LOW:
+		if (aw_haptic->f0 <= OPLUS_162HZ_F0) {
+			*data_len = sizeof(aw_haptic_0809_rtp_304_162Hz);
+			return aw_haptic_0809_rtp_304_162Hz;
+		} else if (aw_haptic->f0 <= OPLUS_166HZ_F0) {
+			*data_len = sizeof(aw_haptic_0809_rtp_304_166Hz);
+			return aw_haptic_0809_rtp_304_166Hz;
+		} else if (aw_haptic->f0 <= OPLUS_170HZ_F0) {
+			*data_len = sizeof(aw_haptic_0809_rtp_304_170Hz);
+			return aw_haptic_0809_rtp_304_170Hz;
+		} else if (aw_haptic->f0 <= OPLUS_174HZ_F0) {
+			*data_len = sizeof(aw_haptic_0809_rtp_304_174Hz);
+			return aw_haptic_0809_rtp_304_174Hz;
+		} else {
+			*data_len = sizeof(aw_haptic_0809_rtp_304_178Hz);
+			return aw_haptic_0809_rtp_304_178Hz;
+		}
+		break;
+	case SG_INPUT_UP_LOW:
+		if (aw_haptic->f0 <= OPLUS_162HZ_F0) {
+			*data_len = sizeof(aw_haptic_0809_rtp_305_162Hz);
+			return aw_haptic_0809_rtp_305_162Hz;
+		} else if (aw_haptic->f0 <= OPLUS_166HZ_F0) {
+			*data_len = sizeof(aw_haptic_0809_rtp_305_166Hz);
+			return aw_haptic_0809_rtp_305_166Hz;
+		} else if (aw_haptic->f0 <= OPLUS_170HZ_F0) {
+			*data_len = sizeof(aw_haptic_0809_rtp_305_170Hz);
+			return aw_haptic_0809_rtp_305_170Hz;
+		} else if (aw_haptic->f0 <= OPLUS_174HZ_F0) {
+			*data_len = sizeof(aw_haptic_0809_rtp_305_174Hz);
+			return aw_haptic_0809_rtp_305_174Hz;
+		} else {
+			*data_len = sizeof(aw_haptic_0809_rtp_305_178Hz);
+			return aw_haptic_0809_rtp_305_178Hz;
+		}
+		break;
+	case INPUT_LOW:
+		if (aw_haptic->f0 <= OPLUS_162HZ_F0) {
+			*data_len = sizeof(aw_haptic_0809_rtp_110_162Hz);
+			return aw_haptic_0809_rtp_110_162Hz;
+		} else if (aw_haptic->f0 <= OPLUS_166HZ_F0) {
+			*data_len = sizeof(aw_haptic_0809_rtp_110_166Hz);
+			return aw_haptic_0809_rtp_110_166Hz;
+		} else if (aw_haptic->f0 <= OPLUS_170HZ_F0) {
+			*data_len = sizeof(aw_haptic_0809_rtp_110_170Hz);
+			return aw_haptic_0809_rtp_110_170Hz;
+		} else if (aw_haptic->f0 <= OPLUS_174HZ_F0) {
+			*data_len = sizeof(aw_haptic_0809_rtp_110_174Hz);
+			return aw_haptic_0809_rtp_110_174Hz;
+		} else {
+			*data_len = sizeof(aw_haptic_0809_rtp_110_178Hz);
+			return aw_haptic_0809_rtp_110_178Hz;
+		}
+		break;
+	case INPUT_MEDI:
+		if (aw_haptic->f0 <= OPLUS_162HZ_F0) {
+			*data_len = sizeof(aw_haptic_0809_rtp_111_162Hz);
+			return aw_haptic_0809_rtp_111_162Hz;
+		} else if (aw_haptic->f0 <= OPLUS_166HZ_F0) {
+			*data_len = sizeof(aw_haptic_0809_rtp_111_166Hz);
+			return aw_haptic_0809_rtp_111_166Hz;
+		} else if (aw_haptic->f0 <= OPLUS_170HZ_F0) {
+			*data_len = sizeof(aw_haptic_0809_rtp_111_170Hz);
+			return aw_haptic_0809_rtp_111_170Hz;
+		} else if (aw_haptic->f0 <= OPLUS_174HZ_F0) {
+			*data_len = sizeof(aw_haptic_0809_rtp_111_174Hz);
+			return aw_haptic_0809_rtp_111_174Hz;
+		} else {
+			*data_len = sizeof(aw_haptic_0809_rtp_111_178Hz);
+			return aw_haptic_0809_rtp_111_178Hz;
+		}
+		break;
+	case INPUT_HIGH:
+		if (aw_haptic->f0 <= OPLUS_162HZ_F0) {
+			*data_len = sizeof(aw_haptic_0809_rtp_112_162Hz);
+			return aw_haptic_0809_rtp_112_162Hz;
+		} else if (aw_haptic->f0 <= OPLUS_166HZ_F0) {
+			*data_len = sizeof(aw_haptic_0809_rtp_112_166Hz);
+			return aw_haptic_0809_rtp_112_166Hz;
+		} else if (aw_haptic->f0 <= OPLUS_170HZ_F0) {
+			*data_len = sizeof(aw_haptic_0809_rtp_112_170Hz);
+			return aw_haptic_0809_rtp_112_170Hz;
+		} else if (aw_haptic->f0 <= OPLUS_174HZ_F0) {
+			*data_len = sizeof(aw_haptic_0809_rtp_112_174Hz);
+			return aw_haptic_0809_rtp_112_174Hz;
+		} else {
+			*data_len = sizeof(aw_haptic_0809_rtp_112_178Hz);
+			return aw_haptic_0809_rtp_112_178Hz;
+		}
+		break;
+	default:
+		aw_dev_err("%s: can not find rtp file\n", __func__);
+		break;
+    }
+
+    return NULL;
+}
+#endif
+
+static void rtp_key_work_routine(struct work_struct *work)
+{
+	struct aw_haptic *aw_haptic = container_of(work, struct aw_haptic, rtp_key_work);
+	uint8_t *aw_haptic_rtp_key_data = NULL;
+	uint32_t aw_haptic_rtp_key_data_len = 0;
+	bool rtp_work_flag = false;
+	uint8_t reg_val = 0;
+	int cnt = 200;
+
+	aw_haptic->rtp_init = false;
+	mutex_lock(&aw_haptic->rtp_lock);
+	switch(aw_haptic->rtp_file_num) {
+	case SG_INPUT_DOWN_HIGH:
+		if (aw_haptic->f0 <= OPLUS_162HZ_F0) {
+			aw_haptic_rtp_key_data = aw_haptic_rtp_302_162Hz;
+			aw_haptic_rtp_key_data_len = sizeof(aw_haptic_rtp_302_162Hz);
+		} else if (aw_haptic->f0 <= OPLUS_166HZ_F0) {
+			aw_haptic_rtp_key_data = aw_haptic_rtp_302_166Hz;
+			aw_haptic_rtp_key_data_len = sizeof(aw_haptic_rtp_302_166Hz);
+		} else if (aw_haptic->f0 <= OPLUS_170HZ_F0) {
+			aw_haptic_rtp_key_data = aw_haptic_rtp_302_170Hz;
+			aw_haptic_rtp_key_data_len = sizeof(aw_haptic_rtp_302_170Hz);
+		} else if (aw_haptic->f0 <= OPLUS_174HZ_F0) {
+			aw_haptic_rtp_key_data = aw_haptic_rtp_302_174Hz;
+			aw_haptic_rtp_key_data_len = sizeof(aw_haptic_rtp_302_174Hz);
+		} else {
+			aw_haptic_rtp_key_data = aw_haptic_rtp_302_178Hz;
+			aw_haptic_rtp_key_data_len = sizeof(aw_haptic_rtp_302_178Hz);
+		}
+		break;
+	case SG_INPUT_UP_HIGH:
+		if (aw_haptic->f0 <= OPLUS_162HZ_F0) {
+			aw_haptic_rtp_key_data = aw_haptic_rtp_303_162Hz;
+			aw_haptic_rtp_key_data_len = sizeof(aw_haptic_rtp_303_162Hz);
+		} else if (aw_haptic->f0 <= OPLUS_166HZ_F0) {
+			aw_haptic_rtp_key_data = aw_haptic_rtp_303_166Hz;
+			aw_haptic_rtp_key_data_len = sizeof(aw_haptic_rtp_303_166Hz);
+		} else if (aw_haptic->f0 <= OPLUS_170HZ_F0) {
+			aw_haptic_rtp_key_data = aw_haptic_rtp_303_170Hz;
+			aw_haptic_rtp_key_data_len = sizeof(aw_haptic_rtp_303_170Hz);
+		} else if (aw_haptic->f0 <= OPLUS_174HZ_F0) {
+			aw_haptic_rtp_key_data = aw_haptic_rtp_303_174Hz;
+			aw_haptic_rtp_key_data_len = sizeof(aw_haptic_rtp_303_174Hz);
+		} else {
+			aw_haptic_rtp_key_data = aw_haptic_rtp_303_178Hz;
+			aw_haptic_rtp_key_data_len = sizeof(aw_haptic_rtp_303_178Hz);
+		}
+		break;
+	case SG_INPUT_DOWN_LOW:
+		if (aw_haptic->f0 <= OPLUS_162HZ_F0) {
+			aw_haptic_rtp_key_data = aw_haptic_rtp_304_162Hz;
+			aw_haptic_rtp_key_data_len = sizeof(aw_haptic_rtp_304_162Hz);
+		} else if (aw_haptic->f0 <= OPLUS_166HZ_F0) {
+			aw_haptic_rtp_key_data = aw_haptic_rtp_304_166Hz;
+			aw_haptic_rtp_key_data_len = sizeof(aw_haptic_rtp_304_166Hz);
+		} else if (aw_haptic->f0 <= OPLUS_170HZ_F0) {
+			aw_haptic_rtp_key_data = aw_haptic_rtp_304_170Hz;
+			aw_haptic_rtp_key_data_len = sizeof(aw_haptic_rtp_304_170Hz);
+		} else if (aw_haptic->f0 <= OPLUS_174HZ_F0) {
+			aw_haptic_rtp_key_data = aw_haptic_rtp_304_174Hz;
+			aw_haptic_rtp_key_data_len = sizeof(aw_haptic_rtp_304_174Hz);
+		} else {
+			aw_haptic_rtp_key_data = aw_haptic_rtp_304_178Hz;
+			aw_haptic_rtp_key_data_len = sizeof(aw_haptic_rtp_304_178Hz);
+		}
+		break;
+	case SG_INPUT_UP_LOW:
+		if (aw_haptic->f0 <= OPLUS_162HZ_F0) {
+			aw_haptic_rtp_key_data = aw_haptic_rtp_305_162Hz;
+			aw_haptic_rtp_key_data_len = sizeof(aw_haptic_rtp_305_162Hz);
+		} else if (aw_haptic->f0 <= OPLUS_166HZ_F0) {
+			aw_haptic_rtp_key_data = aw_haptic_rtp_305_166Hz;
+			aw_haptic_rtp_key_data_len = sizeof(aw_haptic_rtp_305_166Hz);
+		} else if (aw_haptic->f0 <= OPLUS_170HZ_F0) {
+			aw_haptic_rtp_key_data = aw_haptic_rtp_305_170Hz;
+			aw_haptic_rtp_key_data_len = sizeof(aw_haptic_rtp_305_170Hz);
+		} else if (aw_haptic->f0 <= OPLUS_174HZ_F0) {
+			aw_haptic_rtp_key_data = aw_haptic_rtp_305_174Hz;
+			aw_haptic_rtp_key_data_len = sizeof(aw_haptic_rtp_305_174Hz);
+		} else {
+			aw_haptic_rtp_key_data = aw_haptic_rtp_305_178Hz;
+			aw_haptic_rtp_key_data_len = sizeof(aw_haptic_rtp_305_178Hz);
+		}
+		break;
+	case INPUT_LOW:
+		if (aw_haptic->f0 <= OPLUS_162HZ_F0) {
+			aw_haptic_rtp_key_data = aw_haptic_rtp_110_162Hz;
+			aw_haptic_rtp_key_data_len = sizeof(aw_haptic_rtp_110_162Hz);
+		} else if (aw_haptic->f0 <= OPLUS_166HZ_F0) {
+			aw_haptic_rtp_key_data = aw_haptic_rtp_110_166Hz;
+			aw_haptic_rtp_key_data_len = sizeof(aw_haptic_rtp_110_166Hz);
+		} else if (aw_haptic->f0 <= OPLUS_170HZ_F0) {
+			aw_haptic_rtp_key_data = aw_haptic_rtp_110_170Hz;
+			aw_haptic_rtp_key_data_len = sizeof(aw_haptic_rtp_110_170Hz);
+		} else if (aw_haptic->f0 <= OPLUS_174HZ_F0) {
+			aw_haptic_rtp_key_data = aw_haptic_rtp_110_174Hz;
+			aw_haptic_rtp_key_data_len = sizeof(aw_haptic_rtp_110_174Hz);
+		} else {
+			aw_haptic_rtp_key_data = aw_haptic_rtp_110_178Hz;
+			aw_haptic_rtp_key_data_len = sizeof(aw_haptic_rtp_110_178Hz);
+		}
+		break;
+	case INPUT_MEDI:
+		if (aw_haptic->f0 <= OPLUS_162HZ_F0) {
+			aw_haptic_rtp_key_data = aw_haptic_rtp_111_162Hz;
+			aw_haptic_rtp_key_data_len = sizeof(aw_haptic_rtp_111_162Hz);
+		} else if (aw_haptic->f0 <= OPLUS_166HZ_F0) {
+			aw_haptic_rtp_key_data = aw_haptic_rtp_111_166Hz;
+			aw_haptic_rtp_key_data_len = sizeof(aw_haptic_rtp_111_166Hz);
+		} else if (aw_haptic->f0 <= OPLUS_170HZ_F0) {
+			aw_haptic_rtp_key_data = aw_haptic_rtp_111_170Hz;
+			aw_haptic_rtp_key_data_len = sizeof(aw_haptic_rtp_111_170Hz);
+		} else if (aw_haptic->f0 <= OPLUS_174HZ_F0) {
+			aw_haptic_rtp_key_data = aw_haptic_rtp_111_174Hz;
+			aw_haptic_rtp_key_data_len = sizeof(aw_haptic_rtp_111_174Hz);
+		} else {
+			aw_haptic_rtp_key_data = aw_haptic_rtp_111_178Hz;
+			aw_haptic_rtp_key_data_len = sizeof(aw_haptic_rtp_111_178Hz);
+		}
+		break;
+	case INPUT_HIGH:
+		if (aw_haptic->f0 <= OPLUS_162HZ_F0) {
+			aw_haptic_rtp_key_data = aw_haptic_rtp_112_162Hz;
+			aw_haptic_rtp_key_data_len = sizeof(aw_haptic_rtp_112_162Hz);
+		} else if (aw_haptic->f0 <= OPLUS_166HZ_F0) {
+			aw_haptic_rtp_key_data = aw_haptic_rtp_112_166Hz;
+			aw_haptic_rtp_key_data_len = sizeof(aw_haptic_rtp_112_166Hz);
+		} else if (aw_haptic->f0 <= OPLUS_170HZ_F0) {
+			aw_haptic_rtp_key_data = aw_haptic_rtp_112_170Hz;
+			aw_haptic_rtp_key_data_len = sizeof(aw_haptic_rtp_112_170Hz);
+		} else if (aw_haptic->f0 <= OPLUS_174HZ_F0) {
+			aw_haptic_rtp_key_data = aw_haptic_rtp_112_174Hz;
+			aw_haptic_rtp_key_data_len = sizeof(aw_haptic_rtp_112_174Hz);
+		} else {
+			aw_haptic_rtp_key_data = aw_haptic_rtp_112_178Hz;
+			aw_haptic_rtp_key_data_len = sizeof(aw_haptic_rtp_112_178Hz);
+		}
+		break;
+	default:
+		goto undef_rtp;
+		break;
+	}
+
+#ifdef OPLUS_FEATURE_CHG_BASIC
+	if (aw_haptic->custom_key_file_support == true) {
+		aw_haptic_rtp_key_data = custom_0809_rtp_key_file(aw_haptic, &aw_haptic_rtp_key_data_len);
+		if (aw_haptic_rtp_key_data == NULL)
+			goto undef_rtp;
+	}
+#endif
+
+#ifndef OPLUS_FEATURE_CHG_BASIC
+	kfree(aw_rtp);
+	aw_rtp = kzalloc(aw_haptic_rtp_key_data_len + sizeof(int), GFP_KERNEL);
+	if (!aw_rtp) {
+		mutex_unlock(&aw_haptic->rtp_lock);//vincent
+		aw_dev_err("%s: error allocating memory\n", __func__);
+		return;
+	}
+#else
+	if (container_init(aw_haptic_rtp_key_data_len + sizeof(int)) < 0) {
+		mutex_unlock(&aw_haptic->rtp_lock);
+		aw_dev_err("%s: error allocating memory\n", __func__);
+		return;
+	}
+#endif
+	aw_rtp->len = aw_haptic_rtp_key_data_len;
+	memcpy(aw_rtp->data, aw_haptic_rtp_key_data, aw_haptic_rtp_key_data_len);
+	mutex_unlock(&aw_haptic->rtp_lock);
+
+	mutex_lock(&aw_haptic->lock);
+	aw_haptic->rtp_init = true;
+	aw_haptic->func->upload_lra(aw_haptic, AW_OSC_CALI_LRA);
+	aw_haptic->func->set_rtp_aei(aw_haptic, false);
+	aw_haptic->func->irq_clear(aw_haptic);
+	aw_haptic->func->play_stop(aw_haptic);
+	/* gain */
+	ram_vbat_comp(aw_haptic, false);
+	/* rtp mode config */
+	aw_haptic->func->play_mode(aw_haptic, AW_RTP_MODE);
+	/* haptic go */
+	aw_haptic->func->play_go(aw_haptic, true);
+	mdelay(1);
+	while (cnt) {
+		reg_val = aw_haptic->func->get_glb_state(aw_haptic);
+		if ((reg_val & AW_GLBRD_STATE_MASK) == AW_STATE_RTP) {
+			cnt = 0;
+			rtp_work_flag = true;
+			aw_dev_info("%s: RTP_GO! glb_state=0x08\n", __func__);
+		} else {
+			cnt--;
+			usleep_range(2000, 2500);
+			aw_dev_dbg("%s: wait for RTP_GO, glb_state=0x%02X\n",
+				   __func__, reg_val);
+		}
+	}
+	if (rtp_work_flag) {
+		rtp_play(aw_haptic);
+	} else {
+		/* enter standby mode */
+		aw_haptic->func->play_stop(aw_haptic);
+		aw_dev_err("%s: failed to enter RTP_GO status!\n", __func__);
+	}
+	op_clean_status(aw_haptic);
+	mutex_unlock(&aw_haptic->lock);
+	return;
+undef_rtp:
+	mutex_unlock(&aw_haptic->rtp_lock);
+	return;
+}
 
 static void rtp_single_cycle_routine(struct work_struct *work)
 {
@@ -6680,6 +8205,7 @@ static int vibrator_init(struct aw_haptic *aw_haptic)
 	aw_haptic->timer.function = vibrator_timer_func;
 	INIT_WORK(&aw_haptic->vibrator_work, vibrator_work_routine);
 	INIT_WORK(&aw_haptic->rtp_work, rtp_work_routine);
+	INIT_WORK(&aw_haptic->rtp_key_work, rtp_key_work_routine);
 	INIT_WORK(&aw_haptic->rtp_single_cycle_work, rtp_single_cycle_routine);
 	INIT_WORK(&aw_haptic->rtp_regroup_work, rtp_regroup_routine);
 	mutex_init(&aw_haptic->lock);
